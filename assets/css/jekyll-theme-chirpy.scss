@@ -1,0 +1,35 @@
+---
+---
+
+@use 'abstracts/variables' with (
+    $theme: '{{ site.theme_mode }}'
+);
+
+@use 'main{%- if jekyll.environment == "production" -%}.bundle{%- endif -%}';
+
+#sidebar .site-title {
+    font-size: 1.38rem;
+    letter-spacing: -0.04em;
+}
+
+#sidebar .site-subtitle {
+    font-style: normal !important;
+}
+
+h1, h2, h3, .content p, .content li {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+#post-list .card-title {
+    letter-spacing: -0.035em;
+    line-height: 1.45;
+}
+
+:root[data-bs-theme='dark'] {
+    --site-title-color: #e5e7eb;
+    --site-subtitle-color: #b4b8c1;
+    --sidebar-muted-color: #b4b8c1;
+    --text-muted-color: #b4b8c1;
+    --text-muted-highlight-color: #d5d9e2;
+}

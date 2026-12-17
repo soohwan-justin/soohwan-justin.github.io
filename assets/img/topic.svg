@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+    <defs>
+        <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="2.3" fill="#becff0"/>
+        </pattern>
+        <g id="robot" stroke="#1e396b" stroke-width="8" stroke-linejoin="round">
+            <path d="M0-50V-85"/>
+            <circle cy="-91" r="13" fill="#ffcb59"/>
+            <rect x="-89" y="-17" width="178" height="44" rx="13" fill="#7ea9ff"/>
+            <rect x="-73" y="-52" width="146" height="115" rx="38" fill="#fff"/>
+            <rect x="-53" y="-30" width="106" height="66" rx="26" fill="#1e396b"/>
+            <path d="M-26-6v18M26-6v18" stroke="#72f3e2" stroke-width="13" stroke-linecap="round"/>
+        </g>
+    </defs>
+    <path fill="#e4eeff" d="M0 0h800v420H0z"/>
+    <path fill="url(#dots)" d="M0 0h800v420H0z"/>
+    <circle cx="400" cy="210" r="178" fill="#d3e2ff"/>
+    <g fill="#b2c9f2">
+        <ellipse cx="175" cy="307" rx="89" ry="11"/>
+        <ellipse cx="625" cy="307" rx="89" ry="11"/>
+    </g>
+    <use href="#robot" x="175" y="216"/>
+    <use href="#robot" x="625" y="216"/>
+    <g stroke="#365eca" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M287 216h221" stroke-dasharray="8 17"/>
+        <path d="m493 197 22 19-22 19"/>
+        <rect x="337" y="123" width="126" height="87" rx="14" fill="#fff"/>
+        <path d="m342 134 58 40 58-40" fill="#9bbcff"/>
+        <path d="M370 246h60m-46 25h32"/>
+    </g>
+</svg>

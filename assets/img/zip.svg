@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+    <defs>
+        <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="2.3" fill="#eacdb2"/>
+        </pattern>
+        <g id="pair" stroke="#543e66" stroke-width="8" stroke-linejoin="round">
+            <path d="M0 132v152" stroke-dasharray="12 13"/>
+            <rect x="-63" y="80" width="126" height="100" rx="24" fill="#ab94e6"/>
+            <rect x="-63" y="240" width="126" height="100" rx="24" fill="#ffad66"/>
+        </g>
+    </defs>
+    <path fill="#fff0dd" d="M0 0h800v420H0z"/>
+    <path fill="url(#dots)" d="M0 0h800v420H0z"/>
+    <use href="#pair" x="217"/>
+    <use href="#pair" x="400"/>
+    <g stroke="#543e66" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="white">
+        <rect x="520" y="80" width="126" height="100" rx="24" fill="#ab94e6"/>
+        <rect x="520" y="240" width="126" height="100" rx="24" fill="#fff7ed" stroke-dasharray="12 16" stroke="#bc8b66"/>
+        <circle cx="217" cy="130" r="24"/>
+        <circle cx="217" cy="290" r="24"/>
+        <path d="M400 103l28 50h-56zM400 263l28 50h-56zM583 101l29 29-29 29-29-29z"/>
+        <path d="M565 282q0-17 18-17c24 0 21 23 9 27l-9 5m0 17v1" fill="none" stroke="#bc8b66"/>
+    </g>
+</svg>
