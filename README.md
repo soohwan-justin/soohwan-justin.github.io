@@ -29,8 +29,8 @@ tags: [python]
 ```
 
 - 발행 시각이 미래인 글은 그 시각이 지난 뒤 다시 빌드하면 나타납니다.
-- 표지 그림을 넣으려면 `assets/img/`에 파일을 저장하고 예시 글의 `image` 항목을 참고하세요.
-- 예시 글을 모두 지울 때는 `_tabs/about.md` 안에 있는 해당 태그 링크도 함께 수정하세요.
+- 표지 그림을 넣으려면 `assets/img/`에 파일을 저장하고 글 상단의 설정에 `image: /assets/img/example.png`처럼 경로를 추가하세요.
+- 티스토리에서 옮긴 글은 `_posts/YYYY-MM-DD-tistory-번호.md`에, 이미지와 첨부파일은 `assets/tistory/번호/`에 있습니다. 다른 글이 `/posts/tistory-번호/`로 연결되므로 파일 이름을 바꿀 때는 기존 주소도 유지하세요.
 - [Chirpy 글 작성 안내](https://chirpy.cotes.page/posts/write-a-new-post/)에서 수식, 코드 블록, 이미지 문법을 볼 수 있습니다.
 
 ## 사이트 설정

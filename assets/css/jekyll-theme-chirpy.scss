@@ -33,3 +33,10 @@ h1, h2, h3, .content p, .content li {
     --text-muted-color: #b4b8c1;
     --text-muted-highlight-color: #d5d9e2;
 }
+
+/* 긴 수식만 가로로 스크롤하고 본문 너비는 유지합니다. */
+.content mjx-container[display='true'] {
+    max-width: 100%;
+    overflow-x: auto;
+    padding-block: 0.35rem;
+}

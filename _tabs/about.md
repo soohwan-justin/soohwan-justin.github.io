@@ -3,12 +3,13 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-안녕하세요, Justin입니다. 로봇을 움직이는 소프트웨어와 강화학습을 공부하며 얻은 질문을 이곳에 기록합니다.
+안녕하세요, Justin입니다. 로봇을 움직이는 소프트웨어와 머신러닝을 공부하고 실험한 과정을 기록합니다.
 
-## 어떤 글이 있나요?
+## 주제별로 읽기
 
-- [ROS 2]({{ '/tags/ros2/' | relative_url }})에서는 노드 사이로 메시지가 어떻게 오가는지 터미널에서 확인합니다.
-- [강화학습]({{ '/tags/강화학습/' | relative_url }})에서는 짧은 숫자 예제로 수식의 의미를 살펴봅니다.
-- [Python]({{ '/tags/python/' | relative_url }})에서는 코드 몇 줄로 직접 확인할 수 있는 언어의 동작을 다룹니다.
+- [ROS 2](/categories/ros2-ros2-basic/) &nbsp; Python과 C++로 노드를 만들고 토픽, 서비스, 액션, QoS를 실습합니다.
+- [확률 로보틱스](/categories/probabilistic-robotics/) &nbsp; 베이즈 필터부터 센서 모델과 위치 추정까지 정리합니다.
+- [머신러닝](/categories/machinelearning/) &nbsp; 선형 회귀에서 시작해 합성곱 신경망과 순환 신경망을 구현합니다.
+- [프로젝트](/categories/results/) &nbsp; 로봇에 내비게이션과 물체 인식을 적용한 결과를 공유합니다.
 
-글을 시간순으로 둘러보려면 [아카이브]({{ '/archives/' | relative_url }})를, 새 글을 구독하려면 [RSS 피드]({{ '/feed.xml' | relative_url }})를 이용하세요.
+[아카이브](/archives/)에서 연도별 글을 찾아보거나 [RSS 피드](/feed.xml)로 새 글을 구독할 수 있습니다.
