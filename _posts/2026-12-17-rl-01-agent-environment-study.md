@@ -9,17 +9,14 @@ mermaid: true
 render_with_liquid: false
 ---
 
-<style>
-.rl-study-answer::selection { color: #fff !important; background: #164b83 !important; }
-.rl-study-answer::-moz-selection { color: #fff !important; background: #164b83 !important; }
-</style>
+<script defer src="/assets/js/rl-study.js"></script>
 
 ## 1-1. Agent와 Environment
 
 먼저 강화학습에서 가장 기본이 되는 두 가지 개념부터 알아보겠습니다.
 
-- **Agent(에이전트)**는 행동을 결정하는 주체입니다.
-- **Environment(환경)**는 Agent의 행동을 받아 다음 상황과 보상을 만들어 냅니다.
+- <strong>Agent(에이전트)</strong>는 행동을 결정하는 주체입니다.
+- <strong>Environment(환경)</strong>는 Agent의 행동을 받아 다음 상황과 보상을 만들어 냅니다.
 
 ```mermaid
 flowchart LR
@@ -68,7 +65,7 @@ flowchart LR
 
 로봇에는 여전히 선속도와 각속도 두 값이 전달됩니다. 하지만 강화학습 모델이 직접 결정하는 값은 목표 선속도 하나이므로 Action은 1차원입니다.
 
-**강화학습에서 Action이 무엇인지 알아보려면 Agent가 직접 결정하는 값이 무엇인지 살펴보면 됩니다.**
+<strong>강화학습에서 Action이 무엇인지 알아보려면 Agent가 직접 결정하는 값이 무엇인지 살펴보면 됩니다.</strong>
 
 ---
 
@@ -93,9 +90,9 @@ $$
 3. 강화학습의 Action은 무엇인가요?
 4. Action은 몇 차원인가요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. MPPI의 가중치를 결정하는 강화학습 모델이 Agent입니다.<br>2. MPPI Controller, Gazebo의 로봇과 장애물, 물리 엔진, 보상 계산 등이 Environment에 포함됩니다.<br>3. Action은 [w_path, w_obstacle, w_goal] = [5.0, 10.0, 3.0]입니다.<br>4. 독립적으로 결정하는 가중치가 세 개이므로 3차원입니다. 선속도 0.6 m/s와 각속도 0.3 rad/s는 이 가중치를 받아 MPPI가 계산한 결과입니다.</div>
+<div class="rl-study-answer">1. MPPI의 가중치를 결정하는 강화학습 모델이 Agent입니다.<br>2. MPPI Controller, Gazebo의 로봇과 장애물, 물리 엔진, 보상 계산 등이 Environment에 포함됩니다.<br>3. Action은 \([w_{\mathrm{path}}, w_{\mathrm{obstacle}}, w_{\mathrm{goal}}]\) = [5.0, 10.0, 3.0]입니다.<br>4. 독립적으로 결정하는 가중치가 세 개이므로 3차원입니다. 선속도 0.6 m/s와 각속도 0.3 rad/s는 이 가중치를 받아 MPPI가 계산한 결과입니다.</div>
 
 
 ### 이해도 확인 ②
@@ -116,9 +113,9 @@ $$
 
 이 경우 강화학습의 Action은 무엇이고, 몇 차원일까요? 가능하면 Action을 벡터 형태로도 한번 표현해 보세요.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">Action은 다섯 경로점의 x, y 좌표와 목표 선속도입니다. 각 Point는 Pᵢ = [xᵢ, yᵢ]로 두 값을 갖습니다.<br>aₜ = [x₁, y₁, x₂, y₂, x₃, y₃, x₄, y₄, x₅, y₅, v_ref]ᵀ<br>   = [0.5, 0.1, 1.0, 0.3, 1.5, 0.5, 2.0, 0.3, 2.5, 0.0, 0.8]ᵀ<br>따라서 5 × 2 + 1 = 11차원입니다.</div>
+<div class="rl-study-answer">Action은 다섯 경로점의 x, y 좌표와 목표 선속도입니다. 각 Point는 \(P_{i}\) = \([x_{i}, y_{i}]\)로 두 값을 갖습니다.<br>\(a_{t}\) = \([x_{1}, y_{1}, x_{2}, y_{2}, x_{3}, y_{3},\) \(x_{4}, y_{4}, x_{5}, y_{5}, v_{\mathrm{ref}}]^{T}\)<br>   = \([0.5, 0.1, 1.0, 0.3, 1.5, 0.5,\) \(2.0, 0.3, 2.5, 0.0, 0.8]^{T}\)<br>따라서 5 × 2 + 1 = 11차원입니다.</div>
 
 
 ### 이해도 확인 ③
@@ -143,9 +140,9 @@ $$
 2. Action은 몇 차원인가요?
 3. 앞선 예제와 마찬가지로 경로점 5개와 목표 선속도를 사용하고 있는데, 왜 Action의 차원이 달라질까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. aₜ = [0.1, 0.3, 0.5, 0.3, 0.0, 0.8]ᵀ입니다.<br>2. 횡방향 Offset 5개와 목표 선속도 1개를 합쳐 6차원입니다.<br>3. 앞에서는 각 점의 x, y를 모두 결정했습니다. 이번에는 기준 경로의 위치와 횡방향이 이미 정해져 있으므로 점마다 횡방향 이동량 하나만 정하면 좌표를 계산할 수 있습니다. 그래서 5 × 2 + 1이 5 × 1 + 1로 줄어듭니다.</div>
+<div class="rl-study-answer">1. \(a_{t}\) = \([0.1, 0.3, 0.5, 0.3, 0.0, 0.8]^{T}\)입니다.<br>2. 횡방향 Offset 5개와 목표 선속도 1개를 합쳐 6차원입니다.<br>3. 앞에서는 각 점의 x, y를 모두 결정했습니다. 이번에는 기준 경로의 위치와 횡방향이 이미 정해져 있으므로 점마다 횡방향 이동량 하나만 정하면 좌표를 계산할 수 있습니다. 그래서 5 × 2 + 1이 5 × 1 + 1로 줄어듭니다.</div>
 
 
 ---
@@ -154,7 +151,7 @@ $$
 
 이번에는 State와 Observation의 차이에 대해 알아보겠습니다.
 
-**State(상태)**는 환경의 실제 상태를 의미합니다. **Observation(관측)**은 Agent가 센서 등을 통해 실제로 얻을 수 있는 정보입니다.
+<strong>State(상태)</strong>는 환경의 실제 상태를 의미합니다. <strong>Observation(관측)</strong>은 Agent가 센서 등을 통해 실제로 얻을 수 있는 정보입니다.
 
 모바일 로봇을 예로 들어보겠습니다.
 
@@ -184,12 +181,12 @@ LiDAR를 통해 사람의 현재 위치만 알 수 있다고 가정하겠습니�
 2. 두 상황의 Observation은 동일할까요?
 3. 현재 Observation만 입력받는 강화학습 모델이 두 상황을 구분하여 서로 다른 행동을 의도적으로 선택할 수 있을까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. State는 다릅니다. 위치는 같지만 사람의 속도와 운동 방향이 다릅니다.<br>2. Observation은 두 경우 모두 [3, 0]으로 같습니다. 현재 위치만 관측하기 때문입니다.<br>3. 현재 Observation만 사용하는 고정된 정책은 두 상황을 구분할 수 없습니다. 확률적 정책이라면 우연히 다른 행동을 뽑을 수 있지만 접근 중인지 멀어지는 중인지에 따라 행동을 다르게 선택할 근거가 없습니다.<br>수식으로 쓰면 s_A ≠ s_B이지만 o_A = o_B이므로 π_θ(a | o_A) = π_θ(a | o_B)입니다. 두 상황에서 동일한 행동 확률분포를 출력하게 됩니다.</div>
+<div class="rl-study-answer">1. State는 다릅니다. 위치는 같지만 사람의 속도와 운동 방향이 다릅니다.<br>2. Observation은 두 경우 모두 [3, 0]으로 같습니다. 현재 위치만 관측하기 때문입니다.<br>3. 현재 Observation만 사용하는 고정된 정책은 두 상황을 구분할 수 없습니다. 확률적 정책이라면 우연히 다른 행동을 뽑을 수 있지만 접근 중인지 멀어지는 중인지에 따라 행동을 다르게 선택할 근거가 없습니다.<br>수식으로 쓰면 \(s_{A}\) ≠ \(s_{B}\)이지만 \(o_{A}\) = \(o_{B}\)이므로 \(\pi _{\theta}(a \mid  o_{A})\) = \(\pi _{\theta}(a \mid  o_{B})\)입니다. 두 상황에서 동일한 행동 확률분포를 출력하게 됩니다.</div>
 
 
-이러한 문제는 나중에 공부할 **POMDP(Partially Observable Markov Decision Process)**와 관련이 있습니다.
+이러한 문제는 나중에 공부할 <strong>POMDP(Partially Observable Markov Decision Process)</strong>와 관련이 있습니다.
 
 ---
 
@@ -227,7 +224,7 @@ $$
 
 이제 신경망은 두 상황을 구분할 수 있게 됩니다.
 
-이처럼 여러 시점의 관측 데이터를 쌓아서 입력하는 방법을 **Frame Stacking**이라고 합니다.
+이처럼 여러 시점의 관측 데이터를 쌓아서 입력하는 방법을 <strong>Frame Stacking</strong>이라고 합니다.
 
 ### 이해도 확인 ⑤
 
@@ -235,13 +232,13 @@ $$
 
 사람의 움직임을 강화학습 모델에 전달하기 위해 두 가지 방법을 고려하고 있습니다.
 
-**방법 A. 과거 위치 데이터 입력**
+<strong>방법 A. 과거 위치 데이터 입력</strong>
 
 $$
 o_t=[x_{t-2},x_{t-1},x_t]
 $$
 
-**방법 B. 현재 위치와 추정 속도 입력**
+<strong>방법 B. 현재 위치와 추정 속도 입력</strong>
 
 $$
 o_t=[x_t,v_t]
@@ -253,9 +250,9 @@ $$
 
 이번 질문은 정해진 정답이 없습니다. 두 방법의 장단점을 생각해 보세요.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">Perception 모듈의 속도 추정 성능이 충분하다면 방법 B를 우선적으로 사용하겠습니다. 입력 차원이 작고 이미 계산된 물리량을 제공하므로 신경망이 위치의 변화에서 속도와 관련된 특징을 학습해야 하는 부담을 줄일 수 있습니다.<br>다만 최근에 감속했는지까지 중요하다면 방법 A가 유리할 수 있습니다. 여러 시점의 위치 변화가 남아 있기 때문입니다. 이 경우 방법 B에 가속도나 짧은 관측 이력을 추가하는 방안도 고려할 수 있습니다.</div>
+<div class="rl-study-answer">Perception 모듈의 속도 추정 성능이 충분하다면 방법 B를 우선적으로 사용하겠습니다. 입력 차원이 작고 이미 계산된 물리량을 제공하므로 신경망이 위치의 변화에서 속도와 관련된 특징을 학습해야 하는 부담을 줄일 수 있습니다.<br>다만 최근에 감속했는지까지 중요하다면 방법 A가 유리할 수 있습니다. 여러 시점의 위치 변화가 남아 있기 때문입니다. 이 경우 방법 B에 가속도나 짧은 관측 이력을 추가하는 방안도 고려할 수 있습니다.</div>
 
 
 ### 현재 위치와 속도를 알면 과거 위치도 알 수 있을까?
@@ -281,7 +278,7 @@ $$
 
 하지만 상황 A는 등속 운동을 하고 있고, 상황 B는 접근 속도가 줄어들었습니다.
 
-즉, **Observation의 차원을 줄이는 과정에서 일부 정보가 손실될 수 있습니다.** 이 점도 설계할 때 고려해야 합니다.
+즉, <strong>Observation의 차원을 줄이는 과정에서 일부 정보가 손실될 수 있습니다.</strong> 이 점도 설계할 때 고려해야 합니다.
 
 ---
 
@@ -289,7 +286,7 @@ $$
 
 이제 Chapter 1의 마지막 개념입니다.
 
-Reward는 Agent가 행동을 수행한 결과에 대해 Environment가 제공하는 **스칼라 값**입니다.
+Reward는 Agent가 행동을 수행한 결과에 대해 Environment가 제공하는 <strong>스칼라 값</strong>입니다.
 
 예를 들어 모바일 로봇의 Reward를 다음과 같이 설계했다고 가정하겠습니다.
 
@@ -312,7 +309,7 @@ $$
 
 여기서 매우 중요한 개념이 하나 있습니다.
 
-**강화학습의 궁극적인 목표는 미래에 받을 누적 보상의 기댓값을 최대화하는 것입니다.**
+<strong>강화학습의 궁극적인 목표는 미래에 받을 누적 보상의 기댓값을 최대화하는 것입니다.</strong>
 
 ### 이해도 확인 ⑥
 
@@ -334,9 +331,9 @@ $$
 2. 미래의 모든 Reward를 고려한다면 어떤 행동을 선택해야 할까요?
 3. 각 행동의 누적 보상은 얼마인가요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 행동 A입니다. 현재 시점의 보상은 +1로 행동 B의 −0.1보다 큽니다.<br>2. 행동 B입니다. 잠시 멈추면서 작은 손해를 보지만 이후 충돌을 피하고 목표에 도달합니다.<br>3. G_A = 1 + 1 − 100 = −98입니다.<br>   G_B = −0.1 − 0.1 + 1 + 1 + 100 = 101.8입니다.</div>
+<div class="rl-study-answer">1. 행동 A입니다. 현재 시점의 보상은 +1로 행동 B의 −0.1보다 큽니다.<br>2. 행동 B입니다. 잠시 멈추면서 작은 손해를 보지만 이후 충돌을 피하고 목표에 도달합니다.<br>3. \(G_{A}\) = 1 + 1 − 100 = −98입니다.<br>   \(G_{B}\) = −0.1 − 0.1 + 1 + 1 + 100 = 101.8입니다.</div>
 
 
 여기서 앞으로 우리가 공부할 강화학습의 핵심적인 문제가 등장합니다.

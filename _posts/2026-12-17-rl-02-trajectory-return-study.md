@@ -9,10 +9,7 @@ mermaid: true
 render_with_liquid: false
 ---
 
-<style>
-.rl-study-answer::selection { color: #fff !important; background: #164b83 !important; }
-.rl-study-answer::-moz-selection { color: #fff !important; background: #164b83 !important; }
-</style>
+<script defer src="/assets/js/rl-study.js"></script>
 
 ## 2-1. Step
 
@@ -32,7 +29,7 @@ $$
 (s_0,a_0,r_0,s_1)
 $$
 
-이를 **Transition**이라고 합니다.
+이를 <strong>Transition</strong>이라고 합니다.
 
 실제 학습 코드에서는 에피소드 종료 여부를 나타내는 정보도 함께 저장하는 경우가 많습니다.
 
@@ -68,7 +65,7 @@ RL Agent는 0.2초마다 새로운 행동을 결정합니다.
 
 그동안 MPPI는 4번, Motor Controller는 20번 동작합니다.
 
-하지만 강화학습 관점에서는 이 전체 과정이 **단 하나의 Step**입니다.
+하지만 강화학습 관점에서는 이 전체 과정이 <strong>단 하나의 Step</strong>입니다.
 
 ---
 
@@ -89,9 +86,9 @@ RL Agent는 0.2초마다 새로운 행동을 결정합니다.
 3. 하나의 Step 동안 MPPI는 몇 번 동작하나요?
 4. 전체 주행을 통해 수집할 수 있는 Transition은 몇 개인가요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 1 ÷ 10 = 0.1초입니다.<br>2. 30초 × 10 Hz = 300 Step입니다.<br>3. 0.1초 × 50 Hz = 5번입니다.<br>4. 300개입니다. 하나의 Step에서 하나의 Transition이 생성됩니다. 30초 동안 Motor Controller는 3,000번 동작하지만 RL Agent는 300번 행동을 결정하고 결과를 받습니다.</div>
+<div class="rl-study-answer">1. 1 ÷ 10 = 0.1초입니다.<br>2. 30초 × 10 Hz = 300 Step입니다.<br>3. 0.1초 × 50 Hz = 5번입니다.<br>4. 300개입니다. 하나의 Step에서 하나의 Transition이 생성됩니다. 30초 동안 Motor Controller는 3,000번 동작하지만 RL Agent는 300번 행동을 결정하고 결과를 받습니다.</div>
 
 
 실제로 수집되는 데이터를 살펴보겠습니다.
@@ -106,7 +103,7 @@ RL Agent는 0.2초마다 새로운 행동을 결정합니다.
 | 298 | 29.8~29.9초 | $$s_{298}$$ | $$a_{298}$$ | 0.1 | $$s_{299}$$ | 0 |
 | 299 | 29.9~30.0초 | $$s_{299}$$ | $$a_{299}$$ | 100 | $$s_{300}$$ | 1 |
 
-위 표에서 **한 행이 하나의 Transition**입니다.
+위 표에서 <strong>한 행이 하나의 Transition</strong>입니다.
 
 각 행의 내부에서는 MPPI가 5번, Motor Controller가 10번 동작했겠지만, RL Agent는 한 번의 행동만 결정했습니다.
 
@@ -125,11 +122,11 @@ RL Agent는 0.2초마다 새로운 행동을 결정합니다.
 3. Reward
 4. Done
 
-특히 **1번을 주의해서 생각해 보세요.**
+특히 <strong>1번을 주의해서 생각해 보세요.</strong>
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. State는 301개입니다. 초기 상태 s₀에서 첫 행동을 실행하면 s₁이 되고, 마지막 행동 a₂₉₉를 실행하면 최종 상태 s₃₀₀에 도달합니다. s₀부터 s₃₀₀까지 초기 상태가 하나 더 존재합니다.<br>2. Action은 a₀부터 a₂₉₉까지 300개입니다.<br>3. Reward는 r₀부터 r₂₉₉까지 300개입니다.<br>4. Done은 각 Transition마다 하나씩 300개입니다. 이 예에서는 마지막 값만 1입니다.</div>
+<div class="rl-study-answer">1. State는 301개입니다. 초기 상태 \(s_{0}\)에서 첫 행동을 실행하면 \(s_{1}\)이 되고, 마지막 행동 \(a_{299}\)를 실행하면 최종 상태 \(s_{300}\)에 도달합니다. \(s_{0}\)부터 \(s_{300}\)까지 초기 상태가 하나 더 존재합니다.<br>2. Action은 \(a_{0}\)부터 \(a_{299}\)까지 300개입니다.<br>3. Reward는 \(r_{0}\)부터 \(r_{299}\)까지 300개입니다.<br>4. Done은 각 Transition마다 하나씩 300개입니다. 이 예에서는 마지막 값만 1입니다.</div>
 
 
 ---
@@ -171,7 +168,7 @@ flowchart TD
 
 ### Trajectory와 Episode의 차이
 
-여기서 중요한 점은 **Trajectory가 반드시 Episode의 전체일 필요는 없다는 것**입니다.
+여기서 중요한 점은 <strong>Trajectory가 반드시 Episode의 전체일 필요는 없다는 것</strong>입니다.
 
 예를 들어 300 Step으로 구성된 하나의 Episode가 있다고 가정하겠습니다.
 
@@ -204,12 +201,12 @@ RL Agent가 10 Hz로 동작하고 있습니다.
 3. 각 Episode에서 100 Step 단위로 끊어서 Trajectory Segment를 수집한다면 총 몇 개가 만들어질까요?
 4. 두 번째 실험의 100번째 Step에서 Trajectory Segment 수집이 끝났다면, 이때 환경을 초기화해야 할까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 주행을 세 번 진행하고 각각 종료했으므로 3개입니다.<br>2. 첫 번째 200개, 두 번째 300개, 세 번째 600개로 총 1,100개입니다.<br>3. 에피소드별로 2개, 3개, 6개가 만들어지므로 총 11개입니다.<br>4. 초기화하지 않습니다. 두 번째 주행은 300 Step까지 이어집니다. 첫 100 Step을 모은 시점에서 다음 구간을 이어서 수집하면 됩니다.</div>
+<div class="rl-study-answer">1. 주행을 세 번 진행하고 각각 종료했으므로 3개입니다.<br>2. 첫 번째 200개, 두 번째 300개, 세 번째 600개로 총 1,100개입니다.<br>3. 에피소드별로 2개, 3개, 6개가 만들어지므로 총 11개입니다.<br>4. 초기화하지 않습니다. 두 번째 주행은 300 Step까지 이어집니다. 첫 100 Step을 모은 시점에서 다음 구간을 이어서 수집하면 됩니다.</div>
 
 
-**경험 수집을 중단하는 시점과 Episode가 종료되는 시점은 서로 다를 수 있습니다.**
+<strong>경험 수집을 중단하는 시점과 Episode가 종료되는 시점은 서로 다를 수 있습니다.</strong>
 
 나중에 PPO에서는 이 차이 때문에 Bootstrap이라는 개념이 중요해집니다.
 
@@ -298,9 +295,9 @@ $$
 2. 만약 Step 2에서 장애물과 충돌하여 +3 대신 −100의 Reward를 받고 Episode가 즉시 종료됐다면, $$G_0,G_1,G_2$$는 각각 얼마일까요?
 3. 두 번째 상황에서 Step 0과 Step 1의 Reward는 변하지 않았는데, Return은 왜 달라지는 걸까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 마지막 Step부터 계산하면 G₄ = 20, G₃ = 1 + 20 = 21, G₂ = 3 + 21 = 24, G₁ = −5 + 24 = 19, G₀ = 2 + 19 = 21입니다. 시간 순서대로는 [21, 19, 24, 21, 20]입니다.<br>2. 충돌 직후 종료되므로 G₂ = −100입니다. G₁ = −5 − 100 = −105, G₀ = 2 − 105 = −103입니다.<br>3. Return은 현재부터 종료까지의 모든 Reward를 포함합니다. Step 2의 보상이 바뀌고 이후 +1, +20도 사라졌기 때문에 Step 0과 Step 1의 Return도 달라집니다.</div>
+<div class="rl-study-answer">1. 마지막 Step부터 계산하면 \(G_{4}\) = 20, \(G_{3}\) = 1 + 20 = 21, \(G_{2}\) = 3 + 21 = 24, \(G_{1}\) = −5 + 24 = 19, \(G_{0}\) = 2 + 19 = 21입니다. 시간 순서대로는 [21, 19, 24, 21, 20]입니다.<br>2. 충돌 직후 종료되므로 \(G_{2}\) = −100입니다. \(G_{1}\) = −5 − 100 = −105, \(G_{0}\) = 2 − 105 = −103입니다.<br>3. Return은 현재부터 종료까지의 모든 Reward를 포함합니다. Step 2의 보상이 바뀌고 이후 +1, +20도 사라졌기 때문에 Step 0과 Step 1의 Return도 달라집니다.</div>
 
 
 ### 계산 방향의 차이
@@ -311,7 +308,7 @@ $$
 |---:|---:|:---:|:---:|
 | 0 | +2 | 🟢 | |
 | 1 | −5 | 🟢 | |
-| **2 (현재)** | **+3** | 🟢 | 🟢 |
+| <strong>2 (현재)</strong> | <strong>+3</strong> | 🟢 | 🟢 |
 | 3 | +1 | | 🟢 |
 | 4 | +20 | | 🟢 |
 
@@ -339,19 +336,19 @@ $$
 
 이 수식을 사용하면 마지막 Step부터 계산하는 것이 편리합니다.
 
-**Step 4**
+<strong>Step 4</strong>
 
 $$
 G_4=r_4=20
 $$
 
-**Step 3**
+<strong>Step 3</strong>
 
 $$
 G_3=r_3+G_4=1+20=21
 $$
 
-**Step 2**
+<strong>Step 2</strong>
 
 $$
 G_2=r_2+G_3=3+21=24
@@ -380,9 +377,9 @@ $$
 
 이번에는 마지막 Step부터 거꾸로 계산해 보세요.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. G₁ = −5 + 24 = 19이고 G₀ = 2 + 19 = 21입니다.<br>2. G₂ = −100, G₁ = −5 + (−100) = −105, G₀ = 2 + (−105) = −103입니다.<br>Step 0에서 동일한 보상 +2를 받았음에도 불구하고 이후에 어떤 일이 발생했느냐에 따라 Return은 21과 −103으로 크게 달라집니다.</div>
+<div class="rl-study-answer">1. \(G_{1}\) = −5 + 24 = 19이고 \(G_{0}\) = 2 + 19 = 21입니다.<br>2. \(G_{2}\) = −100, \(G_{1}\) = −5 + (−100) = −105, \(G_{0}\) = 2 + (−105) = −103입니다.<br>Step 0에서 동일한 보상 +2를 받았음에도 불구하고 이후에 어떤 일이 발생했느냐에 따라 Return은 21과 −103으로 크게 달라집니다.</div>
 
 
 ---
@@ -483,9 +480,9 @@ $$
 1. $$G_2,G_1,G_0$$를 순서대로 계산해 보세요.
 2. Step 4에서 받은 보상 +20은 Step 0의 Return에 얼마만큼 기여할까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. G₂ = 3 + 0.5 × 11 = 8.5<br>   G₁ = −5 + 0.5 × 8.5 = −0.75<br>   G₀ = 2 + 0.5 × (−0.75) = 1.625<br>2. Step 4의 보상은 Step 0에서 네 Step 떨어져 있습니다. 가중치는 0.5⁴ = 0.0625이고 실제로 기여하는 보상값은 0.5⁴ × 20 = 1.25입니다.</div>
+<div class="rl-study-answer">1. \(G_{2}\) = 3 + 0.5 × 11 = 8.5<br>   \(G_{1}\) = −5 + 0.5 × 8.5 = −0.75<br>   \(G_{0}\) = 2 + 0.5 × (−0.75) = 1.625<br>2. Step 4의 보상은 Step 0에서 네 Step 떨어져 있습니다. 가중치는 \(0.5^{4}\) = 0.0625이고 실제로 기여하는 보상값은 \(0.5^{4}\) × 20 = 1.25입니다.</div>
 
 
 ---
@@ -537,7 +534,7 @@ $$
 
 이 부분은 모바일 로봇에 적용할 때 특히 중요합니다.
 
-할인율은 **Step 단위로 적용**됩니다.
+할인율은 <strong>Step 단위로 적용</strong>됩니다.
 
 동일하게 $$\gamma=0.99$$를 사용하더라도 RL Agent의 동작 주기에 따라 결과가 달라집니다.
 
@@ -561,12 +558,12 @@ $$
 - MPPI 주파수 50 Hz
 - 할인율 $$\gamma=0.99$$
 
-그런데 연산량을 줄이기 위해 RL Agent의 주파수를 **10 Hz에서 5 Hz로 변경**했습니다. MPPI 주파수는 그대로 유지합니다.
+그런데 연산량을 줄이기 위해 RL Agent의 주파수를 <strong>10 Hz에서 5 Hz로 변경</strong>했습니다. MPPI 주파수는 그대로 유지합니다.
 
 1. 할인율을 그대로 사용하면 동일한 실제 시간 기준으로 먼 미래의 보상을 기존보다 더 중요하게 평가할까요, 덜 중요하게 평가할까요?
 2. 기존과 동일한 실제 시간 기준의 할인 효과를 유지하려면 $$\gamma$$를 증가시켜야 할까요, 감소시켜야 할까요?
 3. 가능하다면 변경해야 하는 $$\gamma$$의 값도 계산해 보세요.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 더 중요하게 평가합니다. 1초 후의 보상에 곱해지는 가중치가 0.99¹⁰ ≈ 0.9044에서 0.99⁵ ≈ 0.9510으로 커집니다.<br>2. 한 Step의 길이가 두 배가 되었으므로 매 Step에 적용하는 γ를 감소시켜야 합니다.<br>3. γ_new⁵ = 0.99¹⁰이 되어야 하므로 γ_new = 0.99² = 0.9801입니다.<br>일반화하면 γ_new = γ_old^(f_old / f_new)입니다. 여기서 f는 RL Agent의 동작 주파수입니다. 실제 로봇에서 주기가 변경되면 Step당 Reward의 크기도 함께 검토해야 합니다.</div>
+<div class="rl-study-answer">1. 더 중요하게 평가합니다. 1초 후의 보상에 곱해지는 가중치가 \(0.99^{10}\) ≈ 0.9044에서 \(0.99^{5}\) ≈ 0.9510으로 커집니다.<br>2. 한 Step의 길이가 두 배가 되었으므로 매 Step에 적용하는 \(\gamma\)를 감소시켜야 합니다.<br>3. \(\gamma _{\mathrm{new}}^{5}\) = \(0.99^{10}\)이 되어야 하므로 \(\gamma _{\mathrm{new}}\) = \(0.99^{2}\) = 0.9801입니다.<br>일반화하면 \(\gamma _{\mathrm{new}}\) = \(\gamma _{\mathrm{old}}^{\frac{f_{\mathrm{old}}}{f_{\mathrm{new}}}}\)입니다. 여기서 f는 RL Agent의 동작 주파수입니다. 실제 로봇에서 주기가 변경되면 Step당 Reward의 크기도 함께 검토해야 합니다.</div>

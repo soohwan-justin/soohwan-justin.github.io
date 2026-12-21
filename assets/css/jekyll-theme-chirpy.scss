@@ -40,3 +40,27 @@ h1, h2, h3, .content p, .content li {
     overflow-x: auto;
     padding-block: 0.35rem;
 }
+
+.rl-study-answer {
+    background: #fff;
+    color: #fff;
+    border: 1px solid #d4deea;
+    border-left: 4px solid #7697bc;
+    border-radius: 6px;
+    padding: 0.85em 1em;
+    line-height: 1.85;
+    cursor: text;
+    -webkit-user-select: text;
+    user-select: text;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+
+    &.is-selected {
+        background: #164b83;
+    }
+
+    &::selection, *::selection {
+        color: #fff;
+        background: #24598e;
+    }
+}

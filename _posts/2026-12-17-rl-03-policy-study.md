@@ -9,14 +9,11 @@ mermaid: true
 render_with_liquid: false
 ---
 
-<style>
-.rl-study-answer::selection { color: #fff !important; background: #164b83 !important; }
-.rl-study-answer::-moz-selection { color: #fff !important; background: #164b83 !important; }
-</style>
+<script defer src="/assets/js/rl-study.js"></script>
 
 ## 3-1. Policy란?
 
-Policy(정책)는 **주어진 상태에서 어떤 행동을 선택할지 결정하는 규칙**입니다.
+Policy(정책)는 <strong>주어진 상태에서 어떤 행동을 선택할지 결정하는 규칙</strong>입니다.
 
 일반적으로 그리스 문자 $$\pi$$(파이)로 표현합니다.
 
@@ -70,7 +67,7 @@ $$
 
 ### 이해도 확인 ⑬
 
-기존에 사용하고 있는 **Stanley Controller**를 생각해 보겠습니다.
+기존에 사용하고 있는 <strong>Stanley Controller</strong>를 생각해 보겠습니다.
 
 Stanley Controller는 대략 다음과 같은 정보를 입력받습니다.
 
@@ -84,9 +81,9 @@ Stanley Controller는 대략 다음과 같은 정보를 입력받습니다.
 2. 그렇다면 State와 Action에 해당하는 것은 각각 무엇일까요?
 3. Stanley Controller와 강화학습으로 학습한 Policy의 가장 큰 차이점은 무엇이라고 생각하시나요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 네. 현재 정보를 입력받아 행동을 결정하는 규칙이므로 Policy로 해석할 수 있습니다.<br>2. 입력을 State로 간주하면 sₜ = [e_cte, e_heading, vₜ]ᵀ입니다. Differential Drive 로봇에서 Stanley Controller가 각속도만 계산한다면 aₜ = [ω_cmd]입니다. 선속도 결정 로직까지 포함한 전체 Controller를 하나의 Policy로 보면 aₜ = [v_cmd, ω_cmd]ᵀ입니다.<br>3. Stanley Controller에서는 일반적으로 사람이 제어 수식을 설계하고 Gain을 튜닝합니다. 신경망 기반 강화학습에서는 사람이 신경망 구조를 설계하고, Agent가 경험과 Reward를 이용해 Weight와 Bias 등을 학습합니다.</div>
+<div class="rl-study-answer">1. 네. 현재 정보를 입력받아 행동을 결정하는 규칙이므로 Policy로 해석할 수 있습니다.<br>2. 입력을 State로 간주하면 \(s_{t}\) = \([e_{\mathrm{cte}}, e_{\mathrm{heading}}, v_{t}]^{T}\)입니다. Differential Drive 로봇에서 Stanley Controller가 각속도만 계산한다면 \(a_{t}\) = \([\omega _{\mathrm{cmd}}]\)입니다. 선속도 결정 로직까지 포함한 전체 Controller를 하나의 Policy로 보면 \(a_{t}\) = \([v_{\mathrm{cmd}}, \omega _{\mathrm{cmd}}]^{T}\)입니다.<br>3. Stanley Controller에서는 일반적으로 사람이 제어 수식을 설계하고 Gain을 튜닝합니다. 신경망 기반 강화학습에서는 사람이 신경망 구조를 설계하고, Agent가 경험과 Reward를 이용해 Weight와 Bias 등을 학습합니다.</div>
 
 
 결국 둘 다 입력을 받아 행동을 결정하는 함수라는 점은 같습니다.
@@ -162,9 +159,9 @@ PPO와 SAC는 모두 이러한 확률적 정책을 사용하여 학습합니다.
 2. Stochastic Policy를 사용하면 이러한 문제를 어떻게 해결할 수 있을까요?
 3. 학습이 모두 끝나고 실제 로봇에 배포할 때도 계속 확률적으로 행동을 선택하는 것이 좋을까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 정책이 고정되어 있고 동일한 상태가 반복된다면 계속 0.3 m/s만 선택합니다. 0.7 m/s로 주행했을 때 더 좋은 결과를 얻을 수 있다는 사실을 경험하기 어렵습니다.<br>2. 0.7 m/s를 선택할 확률이 있다면 그 행동도 시도할 수 있습니다. 기대보다 좋은 누적 보상을 가져온 경험을 바탕으로 해당 행동의 선택 확률을 높이는 방향으로 학습할 수 있습니다.<br>3. 추가 학습 없이 실제 로봇을 운용한다면 결정론적 추론부터 평가하는 것이 좋습니다. 같은 상황에서 불필요한 제어값 변동을 줄일 수 있기 때문입니다. 과제 특성에 따라 확률적 정책이 유리할 수도 있으므로 두 방식의 성능을 비교할 수 있습니다.</div>
+<div class="rl-study-answer">1. 정책이 고정되어 있고 동일한 상태가 반복된다면 계속 0.3 m/s만 선택합니다. 0.7 m/s로 주행했을 때 더 좋은 결과를 얻을 수 있다는 사실을 경험하기 어렵습니다.<br>2. 0.7 m/s를 선택할 확률이 있다면 그 행동도 시도할 수 있습니다. 기대보다 좋은 누적 보상을 가져온 경험을 바탕으로 해당 행동의 선택 확률을 높이는 방향으로 학습할 수 있습니다.<br>3. 추가 학습 없이 실제 로봇을 운용한다면 결정론적 추론부터 평가하는 것이 좋습니다. 같은 상황에서 불필요한 제어값 변동을 줄일 수 있기 때문입니다. 과제 특성에 따라 확률적 정책이 유리할 수도 있으므로 두 방식의 성능을 비교할 수 있습니다.</div>
 
 
 ### Exploration과 Exploitation
@@ -180,12 +177,12 @@ PPO와 SAC는 모두 이러한 확률적 정책을 사용하여 학습합니다.
 
 이 과정에서 중요한 두 가지 개념이 등장합니다.
 
-- **Exploration(탐험)** — 다른 행동을 시도하여 새로운 정보를 얻는 것
-- **Exploitation(활용)** — 지금까지 학습한 정보를 바탕으로 좋은 행동을 선택하는 것
+- <strong>Exploration(탐험)</strong> — 다른 행동을 시도하여 새로운 정보를 얻는 것
+- <strong>Exploitation(활용)</strong> — 지금까지 학습한 정보를 바탕으로 좋은 행동을 선택하는 것
 
 ### 실제 로봇에서도 확률적으로 행동해야 할까?
 
-여기서 **Generalization(일반화)**과 **Exploration(탐험)**을 구분해야 합니다.
+여기서 <strong>Generalization(일반화)</strong>과 <strong>Exploration(탐험)</strong>을 구분해야 합니다.
 
 예를 들어 신경망이 학습 과정에서 다음과 같은 데이터를 경험했다고 가정하겠습니다.
 
@@ -207,7 +204,7 @@ $$
 
 2.3 m라는 상황을 직접 학습하지 않았더라도 기존에 학습한 관계를 바탕으로 적절한 행동을 계산할 수 있습니다.
 
-이것이 **일반화 능력**입니다.
+이것이 <strong>일반화 능력</strong>입니다.
 
 확률적 행동을 추가한다고 해서 일반화 능력이 보장되지는 않습니다.
 
@@ -221,13 +218,13 @@ $$
 \mu=0.72,\qquad\sigma=0.15
 $$
 
-**학습할 때**
+<strong>학습할 때</strong>
 
 $$
 a\sim\mathcal N(0.72,0.15^2)
 $$
 
-**실제 로봇에서 결정론적으로 추론할 때**
+<strong>실제 로봇에서 결정론적으로 추론할 때</strong>
 
 $$
 a=\mu=0.72
@@ -263,9 +260,9 @@ $$
 2. 결정론적 추론을 사용하더라도 Observation이 달라지면 Action이 달라질 수 있을까요?
 3. 학습 중에는 확률적으로 행동하고, 실제 배포 시에는 결정론적으로 행동하는 이유를 설명해 보세요.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 같은 Observation에서도 목표 속도가 매번 달라질 수 있습니다. MPPI에 전달하는 목표가 흔들려 불필요한 가감속이 발생할 수 있습니다.<br>2. 네. 고정된 정책도 입력이 달라지면 다른 출력을 계산할 수 있습니다. 다만 서로 다른 입력이 같은 행동으로 이어질 수도 있습니다.<br>3. 학습할 때는 여러 행동의 결과를 경험하며 더 유리한 행동을 찾습니다. 추가 학습이 없는 배포 단계에서는 학습한 관계를 활용해 일관되고 예측 가능한 명령을 얻는 것이 중요할 수 있습니다.</div>
+<div class="rl-study-answer">1. 같은 Observation에서도 목표 속도가 매번 달라질 수 있습니다. MPPI에 전달하는 목표가 흔들려 불필요한 가감속이 발생할 수 있습니다.<br>2. 네. 고정된 정책도 입력이 달라지면 다른 출력을 계산할 수 있습니다. 다만 서로 다른 입력이 같은 행동으로 이어질 수도 있습니다.<br>3. 학습할 때는 여러 행동의 결과를 경험하며 더 유리한 행동을 찾습니다. 추가 학습이 없는 배포 단계에서는 학습한 관계를 활용해 일관되고 예측 가능한 명령을 얻는 것이 중요할 수 있습니다.</div>
 
 
 ### Observation이 다르면 State도 달라질까?
@@ -312,7 +309,7 @@ $$
 
 여기서 새로운 변수 $$\theta$$(세타)가 등장했습니다.
 
-**$$\theta$$는 Policy를 구성하는 파라미터들의 집합입니다.**
+<strong>$$\boldsymbol{\theta}$$는 Policy를 구성하는 파라미터들의 집합입니다.</strong>
 
 ### Stanley Controller로 생각해 보기
 
@@ -357,7 +354,7 @@ $$
 \theta=\{W_1,b_1,W_2,b_2\}
 $$
 
-강화학습에서 Policy를 학습한다는 것은 결국 **더 높은 기대 누적 보상을 얻을 수 있도록 $$\theta$$를 변경하는 과정**입니다.
+강화학습에서 Policy를 학습한다는 것은 결국 <strong>더 높은 기대 누적 보상을 얻을 수 있도록 $$\boldsymbol{\theta}$$를 변경하는 과정</strong>입니다.
 
 ### 이해도 확인 ⑯
 
@@ -368,9 +365,9 @@ $$
 3. 전체 Bias는 몇 개인가요?
 4. 결과적으로 학습해야 하는 파라미터는 총 몇 개인가요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. 입력 2개가 각각 은닉 뉴런 3개에 연결되므로 2 × 3 = 6개입니다.<br>2. 은닉 뉴런 3개가 출력 뉴런 1개에 연결되므로 3 × 1 = 3개입니다.<br>3. 은닉 뉴런마다 하나씩 3개, 출력 뉴런에 1개가 있으므로 4개입니다.<br>4. Weight 9개와 Bias 4개를 합쳐 총 13개입니다.</div>
+<div class="rl-study-answer">1. 입력 2개가 각각 은닉 뉴런 3개에 연결되므로 2 × 3 = 6개입니다.<br>2. 은닉 뉴런 3개가 출력 뉴런 1개에 연결되므로 3 × 1 = 3개입니다.<br>3. 은닉 뉴런마다 하나씩 3개, 출력 뉴런에 1개가 있으므로 4개입니다.<br>4. Weight 9개와 Bias 4개를 합쳐 총 13개입니다.</div>
 
 
 ### Weight의 개수
@@ -390,7 +387,7 @@ flowchart LR
     H3 -->|"w₉"| Y
 ```
 
-**각각의 연결선마다 독립적인 Weight가 하나씩 존재합니다.**
+<strong>각각의 연결선마다 독립적인 Weight가 하나씩 존재합니다.</strong>
 
 따라서
 
@@ -431,7 +428,7 @@ $$
 |---|---:|---:|---:|
 | Input → Hidden | 6 | 3 | 9 |
 | Hidden → Output | 3 | 1 | 4 |
-| **전체** | **9** | **4** | **13** |
+| <strong>전체</strong> | <strong>9</strong> | <strong>4</strong> | <strong>13</strong> |
 
 따라서 이 신경망의 학습 대상인 $$\theta$$는 다음과 같습니다.
 
@@ -474,13 +471,13 @@ flowchart LR
 | Input → Hidden 1 | ? | ? | ? |
 | Hidden 1 → Hidden 2 | ? | ? | ? |
 | Hidden 2 → Output | ? | ? | ? |
-| **전체** | **?** | **?** | **?** |
+| <strong>전체</strong> | <strong>?</strong> | <strong>?</strong> | <strong>?</strong> |
 
 이 정도 크기의 신경망을 사용하면 강화학습을 통해 총 몇 개의 파라미터를 학습하게 될까요?
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">Input → Hidden 1에서 Weight는 4 × 64 = 256개, Bias는 64개로 합계 320개입니다.<br>Hidden 1 → Hidden 2에서 Weight는 64 × 64 = 4,096개, Bias는 64개로 합계 4,160개입니다.<br>Hidden 2 → Output에서 Weight는 64 × 2 = 128개, Bias는 2개로 합계 130개입니다.<br>전체 Weight = 256 + 4,096 + 128 = 4,480개<br>전체 Bias = 64 + 64 + 2 = 130개<br>전체 파라미터 = 4,480 + 130 = 4,610개입니다.<br>각 Layer 사이의 Weight는 별도로 존재하므로 각 구간에서 곱한 후 구간별 결과를 더해야 합니다. 이 Policy Network를 학습한다는 것은 4,610개의 파라미터를 조절하여 기대 누적 보상을 최대화하는 과정입니다.</div>
+<div class="rl-study-answer">Input → Hidden 1에서 Weight는 4 × 64 = 256개, Bias는 64개로 합계 320개입니다.<br>Hidden 1 → Hidden 2에서 Weight는 64 × 64 = 4,096개, Bias는 64개로 합계 4,160개입니다.<br>Hidden 2 → Output에서 Weight는 64 × 2 = 128개, Bias는 2개로 합계 130개입니다.<br>전체 Weight = 256 + 4,096 + 128 = 4,480개<br>전체 Bias = 64 + 64 + 2 = 130개<br>전체 파라미터 = 4,480 + 130 = 4,610개입니다.<br>각 Layer 사이의 Weight는 별도로 존재하므로 각 구간에서 곱한 후 구간별 결과를 더해야 합니다. 이 Policy Network를 학습한다는 것은 4,610개의 파라미터를 조절하여 기대 누적 보상을 최대화하는 과정입니다.</div>
 
 
 ### 이해도 확인 ⑱
@@ -500,9 +497,9 @@ flowchart LR
 
 계산식만 작성하셔도 됩니다.
 
-**모범 답안** · 아래 흰색 영역을 드래그하세요.
+<strong>모범 답안</strong> · 아래 흰색 영역을 드래그하세요.
 
-<div class="rl-study-answer" style="background:#fff !important;color:#fff !important;border:1px solid #d4deea;border-left:4px solid #7697bc;border-radius:6px;padding:0.85em 1em;line-height:1.85;cursor:text;user-select:text;-webkit-user-select:text;text-shadow:none;white-space:normal;">1. Weight = 10 × 128 + 128 × 64 + 64 × 3 = 1,280 + 8,192 + 192 = 9,664개입니다.<br>2. Bias = 128 + 64 + 3 = 195개입니다.<br>3. 전체 학습 파라미터는 9,664 + 195 = 9,859개입니다.</div>
+<div class="rl-study-answer">1. Weight = 10 × 128 + 128 × 64 + 64 × 3 = 1,280 + 8,192 + 192 = 9,664개입니다.<br>2. Bias = 128 + 64 + 3 = 195개입니다.<br>3. 전체 학습 파라미터는 9,664 + 195 = 9,859개입니다.</div>
 
 
 신경망의 구체적인 연산 과정과 파라미터가 업데이트되는 원리는 PART 2에서 자세히 다루겠습니다.
