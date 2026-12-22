@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 장애물까지의 거리에 따라 로봇의 속도를 결정하는 예제로 결정론적 정책과 확률적 정책을 비교하고, 신경망으로 정책을 표현합니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -331,18 +330,37 @@ $$
 
 다음과 같은 간단한 신경망이 있다고 가정하겠습니다.
 
-```mermaid
-flowchart LR
-    X1(("x₁")) --> H1(("h₁"))
-    X1 --> H2(("h₂"))
-    X1 --> H3(("h₃"))
-    X2(("x₂")) --> H1
-    X2 --> H2
-    X2 --> H3
-    H1 --> Y(("a"))
-    H2 --> Y
-    H3 --> Y
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="x₁ → h₁. x₁ → h₂. x₁ → h₃. x₂ → h₁. x₂ → h₂. x₂ → h₃. h₁ → a. h₂ → a. h₃ → a." width="386" height="368" viewBox="0 0 386 368" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>입력층, 은닉층과 출력층</title>
+<desc>x₁ → h₁. x₁ → h₂. x₁ → h₃. x₂ → h₁. x₂ → h₂. x₂ → h₃. h₁ → a. h₂ → a. h₃ → a.</desc>
+<rect width="386" height="368" fill="#fff" rx="10"/>
+<path d="M52 91 H74 Q82 91 82 83 V52 Q82 44 90 44 H107 Q114 44 114 51 V65 Q114 72 121 72 L172 72 M168.4 68.9 L172 72 L168.4 75.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 100 H123 Q130 100 130 107 V171 Q130 178 137 178 L172 178 M168.4 174.9 L172 178 L168.4 181.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 109 H74 Q82 109 82 117 V148 Q82 156 90 156 H139 Q146 156 146 163 V277 Q146 284 153 284 L172 284 M168.4 280.9 L172 284 L168.4 287.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 259 H74 Q82 259 82 251 V220 Q82 212 90 212 H107 Q114 212 114 205 V91 Q114 84 121 84 L172 84 M168.4 80.9 L172 84 L168.4 87.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M55 268 H123 Q130 268 130 261 V197 Q130 190 137 190 L172 190 M168.4 186.9 L172 190 L168.4 193.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M52 277 H74 Q82 277 82 285 V316 Q82 324 90 324 H139 Q146 324 146 317 V303 Q146 296 153 296 L172 296 M168.4 292.9 L172 296 L168.4 299.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 78 H281 Q289 78 289 86 V167 Q289 175 297 175 H325" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M321 171.8 L325 175 L321 178.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 184 H325" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M321 180.8 L325 184 L321 187.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 290 H281 Q289 290 289 282 V201 Q289 193 297 193 H325" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M321 189.8 L325 193 L321 196.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="36" cy="100" r="19" stroke="#5889ba" fill="#d1e2f2"/>
+<text x="36" y="105.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">x₁</text>
+<circle cx="36" cy="268" r="19" stroke="#5889ba" fill="#d1e2f2"/>
+<text x="36" y="273.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">x₂</text>
+<circle cx="196" cy="78" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="196" y="83.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₁</text>
+<circle cx="196" cy="184" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="196" y="189.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₂</text>
+<circle cx="196" cy="290" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="196" y="295.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₃</text>
+<circle cx="350" cy="184" r="19" stroke="#567fdb" fill="#dfeafa"/>
+<text x="350" y="189.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">a</text>
+</svg>
+</div>
 
 - Input Layer 뉴런 2개
 - Hidden Layer 뉴런 3개
@@ -374,18 +392,55 @@ $$
 
 다시 신경망을 그려보겠습니다. 이번에는 각 연결선에 Weight를 표시하겠습니다.
 
-```mermaid
-flowchart LR
-    X1(("x₁")) -->|"w₁"| H1(("h₁"))
-    X1 -->|"w₂"| H2(("h₂"))
-    X1 -->|"w₃"| H3(("h₃"))
-    X2(("x₂")) -->|"w₄"| H1
-    X2 -->|"w₅"| H2
-    X2 -->|"w₆"| H3
-    H1 -->|"w₇"| Y(("a"))
-    H2 -->|"w₈"| Y
-    H3 -->|"w₉"| Y
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="x₁ → w₁ → h₁. x₁ → w₂ → h₂. x₁ → w₃ → h₃. x₂ → w₄ → h₁. x₂ → w₅ → h₂. x₂ → w₆ → h₃. h₁ → w₇ → a. h₂ → w₈ → a. h₃ → w₉ → a." width="520" height="368" viewBox="0 0 520 368" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>신경망의 연결과 가중치</title>
+<desc>x₁ → w₁ → h₁. x₁ → w₂ → h₂. x₁ → w₃ → h₃. x₂ → w₄ → h₁. x₂ → w₅ → h₂. x₂ → w₆ → h₃. h₁ → w₇ → a. h₂ → w₈ → a. h₃ → w₉ → a.</desc>
+<rect width="520" height="368" fill="#fff" rx="10"/>
+<path d="M52 91 H74 Q82 91 82 83 V52 Q82 44 90 44 H195 Q202 44 202 51 V65 Q202 72 209 72 L260 72 M256.4 68.9 L260 72 L256.4 75.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="30.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="48.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₁</text>
+<path d="M55 100 H211 Q218 100 218 107 V171 Q218 178 225 178 L260 178 M256.4 174.9 L260 178 L256.4 181.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="86.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="104.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₂</text>
+<path d="M52 109 H74 Q82 109 82 117 V148 Q82 156 90 156 H227 Q234 156 234 163 V277 Q234 284 241 284 L260 284 M256.4 280.9 L260 284 L256.4 287.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="142.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="160.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₃</text>
+<path d="M52 259 H74 Q82 259 82 251 V220 Q82 212 90 212 H195 Q202 212 202 205 V91 Q202 84 209 84 L260 84 M256.4 80.9 L260 84 L256.4 87.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="198.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="216.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₄</text>
+<path d="M55 268 H211 Q218 268 218 261 V197 Q218 190 225 190 L260 190 M256.4 186.9 L260 190 L256.4 193.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="254.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="272.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₅</text>
+<path d="M52 277 H74 Q82 277 82 285 V316 Q82 324 90 324 H227 Q234 324 234 317 V303 Q234 296 241 296 L260 296 M256.4 292.9 L260 296 L256.4 299.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="310.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="140" y="328.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₆</text>
+<path d="M303 78 H415 Q423 78 423 86 V167 Q423 175 431 175 H459" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M455 171.8 L459 175 L455 178.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332" y="64.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="360" y="82.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₇</text>
+<path d="M303 184 H459" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M455 180.8 L459 184 L455 187.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332" y="170.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="360" y="188.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₈</text>
+<path d="M303 290 H415 Q423 290 423 282 V201 Q423 193 431 193 H459" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M455 189.8 L459 193 L455 196.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="332" y="276.5" width="56" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="360" y="294.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">w₉</text>
+<circle cx="36" cy="100" r="19" stroke="#5889ba" fill="#d1e2f2"/>
+<text x="36" y="105.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">x₁</text>
+<circle cx="36" cy="268" r="19" stroke="#5889ba" fill="#d1e2f2"/>
+<text x="36" y="273.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">x₂</text>
+<circle cx="284" cy="78" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="284" y="83.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₁</text>
+<circle cx="284" cy="184" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="284" y="189.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₂</text>
+<circle cx="284" cy="290" r="19" stroke="#618349" fill="#dfead8"/>
+<text x="284" y="295.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">h₃</text>
+<circle cx="484" cy="184" r="19" stroke="#567fdb" fill="#dfeafa"/>
+<text x="484" y="189.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:600;letter-spacing:0">a</text>
+</svg>
+</div>
 
 <strong>각각의 연결선마다 독립적인 Weight가 하나씩 존재합니다.</strong>
 
@@ -452,12 +507,31 @@ $$
 
 이번에는 실제 모바일 로봇의 Policy Network를 가정해 보겠습니다.
 
-```mermaid
-flowchart LR
-    A["Input Layer 4개"] --> B["Hidden Layer 1 · 64개"]
-    B --> C["Hidden Layer 2 · 64개"]
-    C --> D["Output Layer 2개"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Input Layer 4개 → Hidden Layer 1 · 64개. Hidden Layer 1 · 64개 → Hidden Layer 2 · 64개. Hidden Layer 2 · 64개 → Output Layer 2개." width="666" height="93" viewBox="0 0 666 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>신경망 층별 노드 수</title>
+<desc>Input Layer 4개 → Hidden Layer 1 · 64개. Hidden Layer 1 · 64개 → Hidden Layer 2 · 64개. Hidden Layer 2 · 64개 → Output Layer 2개.</desc>
+<rect width="666" height="93" fill="#fff" rx="10"/>
+<path d="M131 47 H164" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M160 43.8 L164 47 L160 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M310 47 H343" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M339 43.8 L343 47 L339 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489 47 H522" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M518 43.8 L522 47 L518 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="15" width="115" height="64" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="73.5" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Input Layer</text>
+<text x="73.5" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">4개</text>
+<rect x="170" y="15" width="140" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="240" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Hidden Layer 1</text>
+<text x="240" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">64개</text>
+<rect x="349" y="15" width="140" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="419" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Hidden Layer 2</text>
+<text x="419" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">64개</text>
+<rect x="528" y="15" width="122" height="64" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="589" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Output Layer</text>
+<text x="589" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">2개</text>
+</svg>
+</div>
 
 - Input은 CTE, Heading Error, 현재 선속도, 현재 각속도
 - Output은 목표 선속도, 목표 각속도
@@ -484,12 +558,27 @@ flowchart LR
 
 한 번만 더 계산해 보겠습니다.
 
-```mermaid
-flowchart LR
-    A["Input 10"] --> B["Hidden 1 · 128"]
-    B --> C["Hidden 2 · 64"]
-    C --> D["Output 3"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Input 10 → Hidden 1 · 128. Hidden 1 · 128 → Hidden 2 · 64. Hidden 2 · 64 → Output 3." width="628" height="88" viewBox="0 0 628 88" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>신경망의 입력과 출력 크기</title>
+<desc>Input 10 → Hidden 1 · 128. Hidden 1 · 128 → Hidden 2 · 64. Hidden 2 · 64 → Output 3.</desc>
+<rect width="628" height="88" fill="#fff" rx="10"/>
+<path d="M116 47 H149" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M145 43.8 L149 47 L145 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M295 47 H328" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M324 43.8 L328 47 L324 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M469 47 H502" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M498 43.8 L502 47 L498 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="20" width="100" height="54" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="66" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Input 10</text>
+<rect x="155" y="20" width="140" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="225" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Hidden 1 · 128</text>
+<rect x="334" y="20" width="135" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="401.5" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Hidden 2 · 64</text>
+<rect x="508" y="20" width="104" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="560" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Output 3</text>
+</svg>
+</div>
 
 1. 전체 Weight 개수는 몇 개인가요?
 2. 전체 Bias 개수는 몇 개인가요?

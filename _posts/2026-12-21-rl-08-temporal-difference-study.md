@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 같은 주행 기록으로 MC와 TD의 업데이트를 비교하고, 실패의 영향이 전달되는 과정부터 N-step TD, TD(λ), 할인율과 λ의 차이까지 살펴봅니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -15,12 +14,37 @@ render_with_liquid: false
 
 Chapter 7의 마지막 예제를 다시 가져오겠습니다.
 
-```mermaid
-flowchart LR
-    A["A / V = 10"] -->|"+2"| B["B / V = 4"]
-    B -->|"−2"| C["C / V = 10"]
-    C -->|"+20"| T["종료 / V = 0"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A / V = 10 → +2 → B / V = 4. B / V = 4 → −2 → C / V = 10. C / V = 10 → +20 → 종료 / V = 0." width="640" height="93" viewBox="0 0 640 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>현재 추정 가치와 즉시 보상</title>
+<desc>A / V = 10 → +2 → B / V = 4. B / V = 4 → −2 → C / V = 10. C / V = 10 → +20 → 종료 / V = 0.</desc>
+<rect width="640" height="93" fill="#fff" rx="10"/>
+<path d="M108 47 H182" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M178 43.8 L182 47 L178 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 47 H354" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350 43.8 L354 47 L350 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 47 H526" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M522 43.8 L526 47 L522 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="127" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="145" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+2</text>
+<rect x="299" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="317" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">−2</text>
+<rect x="468" y="33.5" width="42" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="489" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+20</text>
+<rect x="16" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="62" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">A</text>
+<text x="62" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 10</text>
+<rect x="188" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="234" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">B</text>
+<text x="234" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 4</text>
+<rect x="360" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="406" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">C</text>
+<text x="406" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 10</text>
+<rect x="532" y="15" width="92" height="64" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="578" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+<text x="578" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 0</text>
+</svg>
+</div>
 
 할인율은 $$\gamma=0.5$$, 학습률은 $$\alpha=0.1$$입니다.
 
@@ -138,12 +162,33 @@ $$
 
 이번에는 중간 보상이 모두 0인 환경을 생각해 보겠습니다.
 
-```mermaid
-flowchart LR
-    A["A"] -->|"0"| B["B"]
-    B -->|"0"| C["C"]
-    C -->|"+100"| T["종료"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A → 0 → B. B → 0 → C. C → +100 → 종료." width="606" height="88" viewBox="0 0 606 88" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>목표 도달 보상의 전파</title>
+<desc>A → 0 → B. B → 0 → C. C → +100 → 종료.</desc>
+<rect width="606" height="88" fill="#fff" rx="10"/>
+<path d="M99 47 H165" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M161 43.8 L165 47 L161 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 47 H320" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M316 43.8 L320 47 L316 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M409 47 H497" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M493 43.8 L497 47 L493 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="114" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="132" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0</text>
+<rect x="269" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="287" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0</text>
+<rect x="428" y="33.5" width="50" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="453" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+100</text>
+<rect x="16" y="20" width="83" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="57.5" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">A</text>
+<rect x="171" y="20" width="83" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="212.5" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">B</text>
+<rect x="326" y="20" width="83" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="367.5" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">C</text>
+<rect x="503" y="20" width="87" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="546.5" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+</svg>
+</div>
 
 - 모든 Episode는 A에서 출발하여 동일한 경로로 이동합니다.
 - 초기 추정값은 $$V(A)=V(B)=V(C)=0$$입니다.
@@ -209,15 +254,39 @@ B를 업데이트한 시점에는 C의 추정값이 0이었습니다. 이번 예
 
 이번에는 C에서 마지막 행동을 했을 때 성공할 수도 있고 실패할 수도 있다고 가정하겠습니다.
 
-```mermaid
-flowchart LR
-    A["A"] -->|"0"| B["B"]
-    B -->|"0"| C["C"]
-    C -->|"90% / +100"| S["성공 후 종료"]
-    C -->|"10% / −100"| F["실패 후 종료"]
-    style S fill:#d9ead3,stroke:#38761d,color:#000
-    style F fill:#f4cccc,stroke:#a61c00,color:#000
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A → 0 → B. B → 0 → C. C → 90% / +100 → 성공 후 종료. C → 10% / −100 → 실패 후 종료." width="641" height="174" viewBox="0 0 641 174" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>성공과 실패에 따른 마지막 보상</title>
+<desc>A → 0 → B. B → 0 → C. C → 90% / +100 → 성공 후 종료. C → 10% / −100 → 실패 후 종료.</desc>
+<rect width="641" height="174" fill="#fff" rx="10"/>
+<path d="M82 88 H143" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M139 84.8 L143 88 L139 91.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 88 H276" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M272 84.8 L276 88 L272 91.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348 81.5 H361 Q369 81.5 369 73.5 V51 Q369 43 377 43 H487" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M483 39.8 L487 43 L483 46.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M348 94.5 H361 Q369 94.5 369 102.5 V125 Q369 133 377 133 H487" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M483 129.8 L487 133 L483 136.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="94.5" y="74.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="112.5" y="92.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0</text>
+<rect x="227.5" y="74.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="245.5" y="92.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0</text>
+<rect x="385.5" y="29.5" width="91" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="431" y="47.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">90% / +100</text>
+<rect x="385.5" y="119.5" width="91" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="431" y="137.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">10% / −100</text>
+<rect x="16" y="61" width="66" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="49" y="92.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">A</text>
+<rect x="149" y="61" width="66" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="182" y="92.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">B</text>
+<rect x="282" y="61" width="66" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="315" y="92.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">C</text>
+<rect x="493" y="16" width="132" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="559" y="47.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">성공 후 종료</text>
+<rect x="493" y="106" width="132" height="54" rx="16" fill="#f8dfdd" stroke="#c17a74" stroke-width="1"/>
+<text x="559" y="137.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">실패 후 종료</text>
+</svg>
+</div>
 
 할인율은 0.9입니다. 먼저 각 상태의 실제 가치를 계산해 보겠습니다.
 
@@ -445,12 +514,37 @@ TD에서는 정확한 $$V_\pi(B)=72$$를 사용하면 A의 목표값이 64.8이 
 
 다시 Chapter 7의 마지막 예제로 돌아가겠습니다. 처음 세 상태의 추정값도 원래대로 놓겠습니다.
 
-```mermaid
-flowchart LR
-    A["A / V = 10"] -->|"+2"| B["B / V = 4"]
-    B -->|"−2"| C["C / V = 10"]
-    C -->|"+20"| T["종료 / V = 0"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A / V = 10 → +2 → B / V = 4. B / V = 4 → −2 → C / V = 10. C / V = 10 → +20 → 종료 / V = 0." width="640" height="93" viewBox="0 0 640 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>현재 추정 가치와 즉시 보상</title>
+<desc>A / V = 10 → +2 → B / V = 4. B / V = 4 → −2 → C / V = 10. C / V = 10 → +20 → 종료 / V = 0.</desc>
+<rect width="640" height="93" fill="#fff" rx="10"/>
+<path d="M108 47 H182" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M178 43.8 L182 47 L178 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 47 H354" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350 43.8 L354 47 L350 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M452 47 H526" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M522 43.8 L526 47 L522 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="127" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="145" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+2</text>
+<rect x="299" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="317" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">−2</text>
+<rect x="468" y="33.5" width="42" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="489" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+20</text>
+<rect x="16" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="62" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">A</text>
+<text x="62" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 10</text>
+<rect x="188" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="234" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">B</text>
+<text x="234" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 4</text>
+<rect x="360" y="15" width="92" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="406" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">C</text>
+<text x="406" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 10</text>
+<rect x="532" y="15" width="92" height="64" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="578" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+<text x="578" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">V = 0</text>
+</svg>
+</div>
 
 이번에는 할인율이 $$\gamma=0.5$$입니다. 지금부터 비교할 값은 모두 <strong>상태 A의 학습 목표</strong>입니다. 각각을 계산하는 동안 표에 주어진 추정값을 고정하겠습니다.
 
@@ -665,11 +759,28 @@ Return을 처음부터 전개하면 $$G_t=r_t+\gamma r_{t+1}+\gamma^2r_{t+2}+\cd
 
 이번에는 다음과 같은 환경을 가정하겠습니다.
 
-```mermaid
-flowchart LR
-    A["상태 A"] -->|"Reward = 0"| B["상태 B / 추정 V = 60"]
-    B -->|"Reward = 100"| T["종료"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상태 A → Reward = 0 → 상태 B / 추정 V = 60. 상태 B / 추정 V = 60 → Reward = 100 → 종료." width="624" height="93" viewBox="0 0 624 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>상태 B의 추정 가치와 실제 보상</title>
+<desc>상태 A → Reward = 0 → 상태 B / 추정 V = 60. 상태 B / 추정 V = 60 → Reward = 100 → 종료.</desc>
+<rect width="624" height="93" fill="#fff" rx="10"/>
+<path d="M115 47 H242" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M238 43.8 L242 47 L238 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371 47 H517" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M513 43.8 L517 47 L513 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="134.5" y="33.5" width="88" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="178.5" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Reward = 0</text>
+<rect x="392.5" y="33.5" width="103" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="444" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Reward = 100</text>
+<rect x="16" y="20" width="99" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="65.5" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 A</text>
+<rect x="248" y="15" width="123" height="64" rx="16" fill="#dfeafa" stroke="#567fdb" stroke-width="1"/>
+<text x="309.5" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 B</text>
+<text x="309.5" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">추정 V = 60</text>
+<rect x="523" y="20" width="85" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="565.5" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+</svg>
+</div>
 
 할인율은 $$\gamma=0.9$$로 고정하겠습니다. B에서 실제로 받는 보상은 100이지만 아직 학습이 충분히 진행되지 않아 $$V(B)=60$$이라고 추정하고 있습니다.
 
@@ -742,11 +853,27 @@ $$
 
 마지막으로 두 파라미터를 동시에 변경해 보겠습니다.
 
-```mermaid
-flowchart LR
-    A["상태 A"] -->|"Reward = 2"| B["상태 B"]
-    B -->|"Reward = 10"| T["종료"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상태 A → Reward = 2 → 상태 B. 상태 B → Reward = 10 → 종료." width="594" height="88" viewBox="0 0 594 88" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>할인율과 실제 보상</title>
+<desc>상태 A → Reward = 2 → 상태 B. 상태 B → Reward = 10 → 종료.</desc>
+<rect width="594" height="88" fill="#fff" rx="10"/>
+<path d="M116 47 H245" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M241 43.8 L245 47 L241 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 47 H485" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481 43.8 L485 47 L481 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="136.5" y="33.5" width="88" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="180.5" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Reward = 2</text>
+<rect x="370" y="33.5" width="96" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="418" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Reward = 10</text>
+<rect x="16" y="20" width="100" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="66" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 A</text>
+<rect x="251" y="20" width="100" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="301" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 B</text>
+<rect x="491" y="20" width="87" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="534.5" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+</svg>
+</div>
 
 두 Agent 모두 정확한 가치 함수를 학습했다고 가정하겠습니다.
 

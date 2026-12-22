@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 한 번의 상호작용이 에피소드로 이어지는 과정을 따라가며, 할인율과 로봇의 제어 주기가 누적 보상에 미치는 영향을 계산합니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -15,13 +14,31 @@ render_with_liquid: false
 
 강화학습에서 하나의 Step은 Agent가 행동을 결정하고 Environment로부터 그 결과를 받는 한 번의 상호작용입니다.
 
-```mermaid
-flowchart LR
-    A["현재 상태 s₀"] --> B["행동 선택 a₀"]
-    B --> C["Environment"]
-    C --> D["다음 상태 s₁"]
-    C --> E["보상 r₀"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현재 상태 s₀ → 행동 선택 a₀. 행동 선택 a₀ → Environment. Environment → 다음 상태 s₁. Environment → 보상 r₀." width="682" height="166" viewBox="0 0 682 166" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>한 Step의 상태와 보상</title>
+<desc>현재 상태 s₀ → 행동 선택 a₀. 행동 선택 a₀ → Environment. Environment → 다음 상태 s₁. Environment → 보상 r₀.</desc>
+<rect width="682" height="166" fill="#fff" rx="10"/>
+<path d="M136 83 H170" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M166 79.8 L170 83 L166 86.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 83 H332" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M328 79.8 L332 83 L328 86.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 76.5 H496 Q504 76.5 504 68.5 V49 Q504 41 512 41 H538" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M534 37.8 L538 41 L534 44.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M470 89.5 H496 Q504 89.5 504 97.5 V117 Q504 125 512 125 H538" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M534 121.8 L538 125 L534 128.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="56" width="120" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="76" y="87.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">현재 상태 s₀</text>
+<rect x="176" y="56" width="122" height="54" rx="16" fill="#dfeafa" stroke="#567fdb" stroke-width="1"/>
+<text x="237" y="87.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">행동 선택 a₀</text>
+<rect x="338" y="56" width="132" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="404" y="87.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Environment</text>
+<rect x="544" y="14" width="122" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="605" y="45.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">다음 상태 s₁</text>
+<rect x="544" y="98" width="122" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="605" y="129.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">보상 r₀</text>
+</svg>
+</div>
 
 이때 하나의 경험을 다음과 같이 표현할 수 있습니다.
 
@@ -47,19 +64,50 @@ $$
 | MPPI Controller | 20 Hz |
 | Motor Controller | 100 Hz |
 
-```mermaid
-sequenceDiagram
-    participant R as RL Agent
-    participant M as MPPI
-    participant E as Robot
-    E->>R: Observation
-    R->>M: 목표 속도 0.5 m/s
-    M->>E: 0.00초 제어
-    M->>E: 0.05초 제어
-    M->>E: 0.10초 제어
-    M->>E: 0.15초 제어
-    E->>R: 0.20초 Next Observation + Reward
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Robot이 관측값을 전달하고 RL Agent가 MPPI에 목표 선속도를 보냅니다. 제어 명령 4회 후 0.20초에 다음 관측값과 보상이 돌아옵니다." width="640" height="492" viewBox="0 0 640 492" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>한 Step 동안의 제어 순서</title>
+<desc>Robot이 관측값을 전달하고 RL Agent가 MPPI에 목표 선속도를 보냅니다. 제어 명령 4회 후 0.20초에 다음 관측값과 보상이 돌아옵니다.</desc>
+<rect width="640" height="492" fill="#fff" rx="10"/>
+<path d="M86 65 V480" fill="none" stroke="#99a9b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M320 65 V480" fill="none" stroke="#99a9b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M554 65 V480" fill="none" stroke="#99a9b9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="18" y="12" width="136" height="54" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="86" y="43.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">RL Agent</text>
+<rect x="252" y="12" width="136" height="54" rx="16" fill="#dfeafa" stroke="#567fdb" stroke-width="1"/>
+<text x="320" y="43.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">MPPI</text>
+<rect x="486" y="12" width="136" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="554" y="43.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Robot</text>
+<path d="M554 116 H90" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 112.8 L90 116 L94 119.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="261" y="102.5" width="118" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="320" y="120.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Observation</text>
+<path d="M86 172 H316" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M312 168.8 L316 172 L312 175.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="127" y="158.5" width="152" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="203" y="176.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">목표 속도 0.5 m/s</text>
+<path d="M320 228 H550" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 224.8 L550 228 L546 231.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378" y="214.5" width="118" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="437" y="232.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">0.00초 제어</text>
+<path d="M320 284 H550" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 280.8 L550 284 L546 287.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378" y="270.5" width="118" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="437" y="288.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">0.05초 제어</text>
+<path d="M320 340 H550" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 336.8 L550 340 L546 343.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378" y="326.5" width="118" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="437" y="344.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">0.10초 제어</text>
+<path d="M320 396 H550" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M546 392.8 L550 396 L546 399.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="378" y="382.5" width="118" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="437" y="400.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">0.15초 제어</text>
+<path d="M554 452 H90" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 448.8 L90 452 L94 455.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="192" y="438.5" width="256" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="320" y="456.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">0.20초 Next Observation + Reward</text>
+</svg>
+</div>
 
 RL Agent는 0.2초마다 새로운 행동을 결정합니다.
 
@@ -155,14 +203,30 @@ $$
 - 장애물 충돌
 - 제한 시간 60초 도달
 
-```mermaid
-flowchart TD
-    A["환경 초기화 Reset"] --> B["로봇 주행"]
-    B --> C{"종료 조건 충족?"}
-    C -->|"아니오"| B
-    C -->|"예"| D["Episode 종료"]
-    D --> A
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="초기화 후 로봇이 주행합니다. 종료 조건을 충족하지 못하면 주행을 계속하고 충족하면 Episode를 종료한 뒤 다시 초기화합니다." width="403" height="447" viewBox="0 0 403 447" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>Episode의 시작과 종료</title>
+<desc>초기화 후 로봇이 주행합니다. 종료 조건을 충족하지 못하면 주행을 계속하고 충족하면 Episode를 종료한 뒤 다시 초기화합니다.</desc>
+<rect width="403" height="447" fill="#fff" rx="10"/>
+<path d="M193 68 L193 105 M196.1 101.4 L193 105 L189.9 101.4" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 165 L193 201 M196.1 197.4 L193 201 L189.9 197.4" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 308 L193 372 M196.1 368.4 L193 372 L189.9 368.4" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292 258 H350 Q358 258 358 250 V146 Q358 138 350 138 L269 138 M272.6 141.1 L269 138 L272.6 134.9" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M112 405 H30 Q22 405 22 397 V49 Q22 41 30 41 L93 41 M89.4 37.9 L93 41 L89.4 44.1" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="99" y="14" width="188" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="193" y="45.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">환경 초기화 Reset</text>
+<rect x="123" y="111" width="140" height="54" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="193" y="142.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">로봇 주행</text>
+<path d="M187 211 Q193 207 199 211 L289 253 Q297 258 289 263 L199 305 Q193 309 187 305 L97 263 Q89 258 97 253 Z" stroke="#567fdb" fill="#dfeafa"/>
+<text x="193" y="262.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료 조건 충족?</text>
+<rect x="327.5" y="185.5" width="61" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="358" y="203.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">아니오</text>
+<rect x="175" y="326.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="193" y="344.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">예</text>
+<rect x="112" y="378" width="162" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="193" y="409.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">Episode 종료</text>
+</svg>
+</div>
 
 세 가지 조건 중 하나라도 만족하면 하나의 Episode가 끝나고, 환경을 초기화하여 새로운 Episode를 시작합니다.
 
@@ -419,16 +483,92 @@ $$
 
 할인율에 따른 미래 보상의 가중치를 그래프로 나타내면 다음과 같습니다.
 
-```mermaid
-xychart-beta
-    title "할인율에 따른 미래 보상의 가중치 (%)"
-    x-axis "미래 Step" [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
-    y-axis "가중치 (%)" 0 --> 100
-    line [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]
-    line [100, 95.1, 90.4, 86.0, 81.8, 77.8, 74.0, 70.3, 66.9, 63.6, 60.5]
-    line [100, 77.4, 59.9, 46.3, 35.8, 27.7, 21.5, 16.6, 12.9, 9.9, 7.7]
-    line [100, 59.0, 34.9, 20.6, 12.2, 7.2, 4.2, 2.5, 1.5, 0.87, 0.52]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="미래 0~50 Step에서 할인율 1.0, 0.99, 0.95, 0.9 순으로 가중치를 표시합니다. 50 Step의 가중치는 각각 100%, 60.5%, 7.7%, 0.52%입니다." width="690" height="391" viewBox="0 0 690 391" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>할인율에 따른 미래 보상의 가중치 (%)</title>
+<desc>미래 0~50 Step에서 할인율 1.0, 0.99, 0.95, 0.9 순으로 가중치를 표시합니다. 50 Step의 가중치는 각각 100%, 60.5%, 7.7%, 0.52%입니다.</desc>
+<rect width="690" height="391" fill="#fff" rx="10"/>
+<text x="330" y="30.36" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:16px;font-weight:400;letter-spacing:0">할인율에 따른 미래 보상의 가중치 (%)</text>
+<text x="66" y="54.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">가중치 (%)</text>
+<path d="M68 322 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="326.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">0</text>
+<path d="M68 272 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="276.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">20</text>
+<path d="M68 222 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="226.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">40</text>
+<path d="M68 172 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="176.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">60</text>
+<path d="M68 122 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="126.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">80</text>
+<path d="M68 72 H588" fill="none" stroke="#dbe3ec" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="43" y="76.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">100</text>
+<text x="68" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">0</text>
+<text x="120" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">5</text>
+<text x="172" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">10</text>
+<text x="224" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">15</text>
+<text x="276" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">20</text>
+<text x="328" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">25</text>
+<text x="380" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">30</text>
+<text x="432" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">35</text>
+<text x="484" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">40</text>
+<text x="536" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">45</text>
+<text x="588" y="347.02" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12px;font-weight:600;letter-spacing:0">50</text>
+<text x="328" y="373.36" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:13px;font-weight:400;letter-spacing:0">미래 Step</text>
+<path d="M68 72 V322 H588" fill="none" stroke="#97a6b4" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M68 72 L120 72 L172 72 L224 72 L276 72 L328 72 L380 72 L432 72 L484 72 L536 72 L588 72" fill="none" stroke="#27578a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="68" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="120" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="172" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="224" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="276" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="328" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="380" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="432" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="484" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="536" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<circle cx="588" cy="72" r="2.9" fill="#27578a" stroke="white" stroke-width=".65"/>
+<text x="636" y="76.36" text-anchor="middle" fill="#27578a" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:13px;font-weight:600;letter-spacing:0">γ = 1.0</text>
+<path d="M68 72 L120 84.25 L172 96 L224 107 L276 117.5 L328 127.5 L380 137 L432 146.25 L484 154.75 L536 163 L588 170.75" fill="none" stroke="#4584d1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="68" cy="72" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="120" cy="84.25" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="172" cy="96" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="224" cy="107" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="276" cy="117.5" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="328" cy="127.5" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="380" cy="137" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="432" cy="146.25" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="484" cy="154.75" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="536" cy="163" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<circle cx="588" cy="170.75" r="2.9" fill="#4584d1" stroke="white" stroke-width=".65"/>
+<text x="636" y="175.10" text-anchor="middle" fill="#4584d1" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:13px;font-weight:600;letter-spacing:0">γ = 0.99</text>
+<path d="M68 72 L120 128.5 L172 172.25 L224 206.25 L276 232.5 L328 252.75 L380 268.25 L432 280.5 L484 289.75 L536 297.25 L588 302.75" fill="none" stroke="#518135" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="68" cy="72" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="120" cy="128.5" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="172" cy="172.25" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="224" cy="206.25" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="276" cy="232.5" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="328" cy="252.75" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="380" cy="268.25" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="432" cy="280.5" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="484" cy="289.75" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="536" cy="297.25" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<circle cx="588" cy="302.75" r="2.9" fill="#518135" stroke="white" stroke-width=".65"/>
+<text x="636" y="303.36" text-anchor="middle" fill="#518135" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:13px;font-weight:600;letter-spacing:0">γ = 0.95</text>
+<path d="M68 72 L120 174.5 L172 234.75 L224 270.5 L276 291.5 L328 304 L380 311.5 L432 315.75 L484 318.25 L536 319.825 L588 320.7" fill="none" stroke="#b96742" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="68" cy="72" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="120" cy="174.5" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="172" cy="234.75" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="224" cy="270.5" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="276" cy="291.5" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="328" cy="304" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="380" cy="311.5" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="432" cy="315.75" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="484" cy="318.25" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="536" cy="319.825" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<circle cx="588" cy="320.7" r="2.9" fill="#b96742" stroke="white" stroke-width=".65"/>
+<text x="636" y="327.36" text-anchor="middle" fill="#b96742" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:13px;font-weight:600;letter-spacing:0">γ = 0.9</text>
+</svg>
+</div>
 
 위에서부터 각각 $$\gamma=1.0,\ 0.99,\ 0.95,\ 0.9$$입니다.
 

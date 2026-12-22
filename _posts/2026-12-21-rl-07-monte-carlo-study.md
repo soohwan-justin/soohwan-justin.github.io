@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 로봇의 주행 기록으로 상태 가치를 추정하고, 점진적 평균과 고정 학습률의 차이를 살펴봅니다. 하나의 Episode에서 방문한 여러 상태의 가치도 직접 업데이트합니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -301,12 +300,36 @@ $$
 
 그런데 실제로 로봇이 A에서 출발해서 B와 C를 거쳐 목적지까지 주행했다면, B와 C에서부터 주행한 경험도 이미 얻은 것 아닐까요?
 
-```mermaid
-flowchart LR
-    A["A / t = 0"] -->|"+2"| B["B / t = 1"]
-    B -->|"−2"| C["C / t = 2"]
-    C -->|"+20"| T["종료"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A / t = 0 → +2 → B / t = 1. B / t = 1 → −2 → C / t = 2. C / t = 2 → +20 → 종료." width="630" height="93" viewBox="0 0 630 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>Episode의 시점별 보상</title>
+<desc>A / t = 0 → +2 → B / t = 1. B / t = 1 → −2 → C / t = 2. C / t = 2 → +20 → 종료.</desc>
+<rect width="630" height="93" fill="#fff" rx="10"/>
+<path d="M106 47 H182" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M178 43.8 L182 47 L178 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M278 47 H354" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350 43.8 L354 47 L350 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450 47 H526" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M522 43.8 L526 47 L522 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="126" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="144" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+2</text>
+<rect x="298" y="33.5" width="36" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="316" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">−2</text>
+<rect x="467" y="33.5" width="42" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="488" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">+20</text>
+<rect x="16" y="15" width="90" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="61" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">A</text>
+<text x="61" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">t = 0</text>
+<rect x="188" y="15" width="90" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="233" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">B</text>
+<text x="233" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">t = 1</text>
+<rect x="360" y="15" width="90" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="405" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">C</text>
+<text x="405" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">t = 2</text>
+<rect x="532" y="20" width="82" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="573" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">종료</text>
+</svg>
+</div>
 
 할인율은 $$\gamma=0.5$$, 학습률은 $$\alpha=0.1$$입니다. 주행 전에 가지고 있던 추정값은 다음과 같습니다.
 

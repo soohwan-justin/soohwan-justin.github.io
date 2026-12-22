@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 이동 로봇의 경로와 속도를 예로 들어 에이전트와 환경의 역할, 상태와 관측의 차이, 행동과 보상의 관계를 살펴봅니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -18,11 +17,24 @@ render_with_liquid: false
 - <strong>Agent(에이전트)</strong>는 행동을 결정하는 주체입니다.
 - <strong>Environment(환경)</strong>는 Agent의 행동을 받아 다음 상황과 보상을 만들어 냅니다.
 
-```mermaid
-flowchart LR
-    A["Agent"] -->|"Action aₜ"| E["Environment"]
-    E -->|"Next State sₜ₊₁, Reward rₜ"| A
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent → Action aₜ → Environment. Environment → Next State sₜ₊₁, Reward rₜ → Agent." width="520" height="161" viewBox="0 0 520 161" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>Agent와 Environment</title>
+<desc>Agent → Action aₜ → Environment. Environment → Next State sₜ₊₁, Reward rₜ → Agent.</desc>
+<rect width="520" height="161" fill="#fff" rx="10"/>
+<path d="M123 55 H357" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M353 51.8 L357 55 L353 58.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M433 85 V121 Q433 129 425 129 H77 Q69 129 69 121 L69 92 M65.9 95.6 L69 92 L72.1 95.6" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="15" y="25" width="108" height="60" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="69" y="59.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Agent</text>
+<rect x="363" y="25" width="140" height="60" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="433" y="59.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Environment</text>
+<rect x="194" y="41.5" width="92" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="240" y="59.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Action aₜ</text>
+<rect x="145" y="115.5" width="190" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="240" y="133.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Next State sₜ₊₁, Reward rₜ</text>
+</svg>
+</div>
 
 현재 시점을 $$t$$라고 하겠습니다. Agent는 현재 상태 $$s_t$$에서 행동 $$a_t$$를 결정합니다. Environment는 그 결과로 다음 상태 $$s_{t+1}$$과 보상 $$r_t$$를 Agent에게 전달합니다.
 
@@ -48,12 +60,30 @@ $$
 
 이번에는 강화학습 모델이 목표 선속도 $$v_{\mathrm{ref}}$$를 결정하고, MPPI가 실제 로봇에 전달할 선속도 $$v$$와 각속도 $$\omega$$를 계산한다고 가정하겠습니다.
 
-```mermaid
-flowchart LR
-    A["RL Agent"] -->|"목표 선속도"| B["MPPI Controller"]
-    B -->|"선속도, 각속도"| C["Gazebo / Robot"]
-    C -->|"Observation, Reward"| A
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RL Agent → 목표 선속도 → MPPI Controller. MPPI Controller → 선속도, 각속도 → Gazebo / Robot. Gazebo / Robot → Observation, Reward → RL Agent." width="690" height="162" viewBox="0 0 690 162" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>RL Agent와 MPPI의 상호작용</title>
+<desc>RL Agent → 목표 선속도 → MPPI Controller. MPPI Controller → 선속도, 각속도 → Gazebo / Robot. Gazebo / Robot → Observation, Reward → RL Agent.</desc>
+<rect width="690" height="162" fill="#fff" rx="10"/>
+<path d="M122 46 H244" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M240 42.8 L244 46 L240 49.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M388 46 H528" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M524 42.8 L528 46 L524 49.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M604 74 V122 Q604 130 596 130 H77 Q69 130 69 122 L69 81 M65.9 84.6 L69 81 L72.1 84.6" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="18" width="106" height="56" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="69" y="50.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">RL Agent</text>
+<rect x="250" y="18" width="138" height="56" rx="16" fill="#dfeafa" stroke="#567fdb" stroke-width="1"/>
+<text x="319" y="50.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">MPPI Controller</text>
+<rect x="534" y="18" width="140" height="56" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="604" y="50.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Gazebo / Robot</text>
+<rect x="140" y="32.5" width="86" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="183" y="50.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">목표 선속도</text>
+<rect x="404.5" y="32.5" width="107" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="458" y="50.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">선속도, 각속도</text>
+<rect x="250.5" y="116.5" width="159" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="330" y="134.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">Observation, Reward</text>
+</svg>
+</div>
 
 이때 강화학습의 관점에서 MPPI는 어디에 해당할까요?
 

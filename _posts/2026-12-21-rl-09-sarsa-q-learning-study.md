@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 로봇이 직진해서 같은 보상을 받았는데도 SARSA와 Q-Learning에서 Q값이 서로 다른 방향으로 바뀌는 이유를 살펴봅니다. 저장해 둔 경험을 다시 꺼내 TD Target도 계산해 봅니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -104,11 +103,27 @@ $$
 | B | 15 | 40 | 25 |
 | C | 5 | 10 | 15 |
 
-```mermaid
-flowchart LR
-    A["상태 A"] -->|"직진 / Reward = 5"| B["상태 B"]
-    B -->|"탐험을 위해 선택"| L["좌회전"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상태 A → 직진 / Reward = 5 → 상태 B. 상태 B → 탐험을 위해 선택 → 좌회전." width="621" height="88" viewBox="0 0 621 88" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>SARSA에서 선택한 다음 행동</title>
+<desc>상태 A → 직진 / Reward = 5 → 상태 B. 상태 B → 탐험을 위해 선택 → 좌회전.</desc>
+<rect width="621" height="88" fill="#fff" rx="10"/>
+<path d="M104 47 H264" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M260 43.8 L264 47 L260 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M358 47 H497" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M493 43.8 L497 47 L493 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="119.5" y="33.5" width="129" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="184" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">직진 / Reward = 5</text>
+<rect x="370" y="33.5" width="115" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="427.5" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">탐험을 위해 선택</text>
+<rect x="16" y="20" width="88" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="60" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 A</text>
+<rect x="270" y="20" width="88" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="314" y="51.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 B</text>
+<rect x="503" y="20" width="102" height="54" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="554" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">좌회전</text>
+</svg>
+</div>
 
 로봇이 상태 A에서 직진하여 상태 B에 도착했고, 즉시 보상으로 +5를 받았습니다. 상태 B에서는 탐험을 위해 좌회전을 선택했습니다.
 
@@ -134,10 +149,23 @@ flowchart LR
 
 6번에서 5를 떠올리셨다면 방금 주행한 구간을 다시 살펴보겠습니다.
 
-```mermaid
-flowchart LR
-    A["A에서 직진 / Q = 30"] -->|"실제로 받은 Reward = 5"| B["B에서 좌회전 선택 / Q = 15"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A에서 직진 / Q = 30 → 실제로 받은 Reward = 5 → B에서 좌회전 선택 / Q = 15." width="544" height="93" viewBox="0 0 544 93" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>직진의 추정 가치와 즉시 보상</title>
+<desc>A에서 직진 / Q = 30 → 실제로 받은 Reward = 5 → B에서 좌회전 선택 / Q = 15.</desc>
+<rect width="544" height="93" fill="#fff" rx="10"/>
+<path d="M163 47 H345" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M341 43.8 L345 47 L341 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="174.5" y="33.5" width="159" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="254" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">실제로 받은 Reward = 5</text>
+<rect x="16" y="15" width="147" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="89.5" y="43.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">A에서 직진</text>
+<text x="89.5" y="60.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Q = 30</text>
+<rect x="351" y="15" width="177" height="64" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="439.5" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">B에서 좌회전 선택</text>
+<text x="439.5" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Q = 15</text>
+</svg>
+</div>
 
 | 값 | 어디에서 가져왔나요? | 무엇을 의미하나요? |
 |---:|---|---|
@@ -255,15 +283,40 @@ Chapter 6에서 공부했던 Bellman Optimality Equation에서도 다음 상태�
 
 Agent의 실제 경험도 동일합니다. A에서 직진하여 +5를 받고 B에 도착했습니다. B에서는 탐험을 위해 좌회전을 선택했습니다.
 
-```mermaid
-flowchart LR
-    A["상태 A"] -->|"직진 / Reward = 5"| B["상태 B"]
-    B -->|"실제 선택"| L["좌회전 / Q = 15"]
-    B -.->|"최대 Q값"| F["직진 / Q = 40"]
-    B -.-> R["우회전 / Q = 25"]
-    style L fill:#cfe2f3,stroke:#3d85c6,color:#000
-    style F fill:#d9ead3,stroke:#38761d,color:#000
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="상태 A → 직진 / Reward = 5 → 상태 B. 상태 B → 실제 선택 → 좌회전 / Q = 15. 상태 B → 최대 Q값 → 직진 / Q = 40. 상태 B → 우회전 / Q = 25." width="639" height="273" viewBox="0 0 639 273" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>실제 선택과 최대 Q값 비교</title>
+<desc>상태 A → 직진 / Reward = 5 → 상태 B. 상태 B → 실제 선택 → 좌회전 / Q = 15. 상태 B → 최대 Q값 → 직진 / Q = 40. 상태 B → 우회전 / Q = 25.</desc>
+<rect width="639" height="273" fill="#fff" rx="10"/>
+<path d="M108 137 H267" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M263 133.8 L267 137 L263 140.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 124 H378 Q386 124 386 116 V55 Q386 47 394 47 H489" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M485 43.8 L489 47 L485 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 137 H489" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M485 133.8 L489 137 L485 140.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M365 150 H373 Q381 150 381 158 V219 Q381 227 389 227 H489" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M485 223.8 L489 227 L485 230.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="123" y="123.5" width="129" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="187.5" y="141.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">직진 / Reward = 5</text>
+<rect x="403.5" y="33.5" width="74" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="440.5" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">실제 선택</text>
+<rect x="392.5" y="123.5" width="69" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="427" y="141.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">최대 Q값</text>
+<rect x="16" y="110" width="92" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="62" y="141.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 A</text>
+<rect x="273" y="110" width="92" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="319" y="141.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">상태 B</text>
+<rect x="495" y="15" width="128" height="64" rx="16" fill="#d1e2f2" stroke="#5889ba" stroke-width="1"/>
+<text x="559" y="43.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">좌회전</text>
+<text x="559" y="60.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Q = 15</text>
+<rect x="495" y="105" width="128" height="64" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="559" y="133.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">직진</text>
+<text x="559" y="150.19" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Q = 40</text>
+<rect x="495" y="195" width="128" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="559" y="223.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">우회전</text>
+<text x="559" y="240.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Q = 25</text>
+</svg>
+</div>
 
 SARSA에서는 B에서 선택한 좌회전의 Q값 15를 가져왔습니다.
 

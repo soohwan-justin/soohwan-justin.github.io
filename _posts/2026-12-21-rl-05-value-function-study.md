@@ -5,7 +5,6 @@ categories: [Study, Reinforcement Learning]
 tags: [강화학습, reinforcement learning]
 description: 모바일 로봇의 전진과 장애물 회피 예제로 Reward와 Return의 차이를 살펴보고, Policy가 달라질 때 V값과 Q값이 어떻게 바뀌는지 계산합니다.
 math: true
-mermaid: true
 render_with_liquid: false
 ---
 
@@ -42,13 +41,41 @@ Chapter 4의 마지막 예제를 다시 가져오겠습니다.
 
 먼저 1.0 m 전진을 <strong>이미 선택했다</strong>고 가정하겠습니다.
 
-```mermaid
-flowchart LR
-    A["현재 위치 3.0 m"] --> B["1.0 m 전진"]
-    B -->|"0.05"| C["3.5 m / Reward +1"]
-    B -->|"0.15"| D["3.8 m / Reward +5"]
-    B -->|"0.8"| E["4.0 m / Reward +10"]
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현재 위치 3.0 m → 1.0 m 전진. 1.0 m 전진 → 0.05 → 3.5 m / Reward +1. 1.0 m 전진 → 0.15 → 3.8 m / Reward +5. 1.0 m 전진 → 0.8 → 4.0 m / Reward +10." width="562" height="272" viewBox="0 0 562 272" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>1.0 m 전진과 보상의 분포</title>
+<desc>현재 위치 3.0 m → 1.0 m 전진. 1.0 m 전진 → 0.05 → 3.5 m / Reward +1. 1.0 m 전진 → 0.15 → 3.8 m / Reward +5. 1.0 m 전진 → 0.8 → 4.0 m / Reward +10.</desc>
+<rect width="562" height="272" fill="#fff" rx="10"/>
+<path d="M136 137 H173" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M169 133.8 L173 137 L169 140.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 124 H311 Q319 124 319 116 V56 Q319 48 327 48 H402" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M398 44.8 L402 48 L398 51.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 137 H402" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M398 133.8 L402 137 L398 140.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 150 H311 Q319 150 319 158 V218 Q319 226 327 226 H402" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M398 222.8 L402 226 L398 229.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="338.5" y="34.5" width="50" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="363.5" y="52.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0.05</text>
+<rect x="325" y="123.5" width="50" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="350" y="141.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0.15</text>
+<rect x="342.5" y="212.5" width="42" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="363.5" y="230.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:500;letter-spacing:0">0.8</text>
+<rect x="16" y="105" width="120" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="76" y="133.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">현재 위치</text>
+<text x="76" y="150.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">3.0 m</text>
+<rect x="179" y="110" width="119" height="54" rx="16" fill="#dfeafa" stroke="#567fdb" stroke-width="1"/>
+<text x="238.5" y="141.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">1.0 m 전진</text>
+<rect x="408" y="16" width="138" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="477" y="44.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">3.5 m</text>
+<text x="477" y="61.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Reward +1</text>
+<rect x="408" y="105" width="138" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="477" y="133.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">3.8 m</text>
+<text x="477" y="150.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Reward +5</text>
+<rect x="408" y="194" width="138" height="64" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="477" y="222.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">4.0 m</text>
+<text x="477" y="239.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:600;letter-spacing:0">Reward +10</text>
+</svg>
+</div>
 
 동일한 위치에서 동일한 Action을 실행하더라도 바퀴에 Slip이 얼마나 발생하느냐에 따라 받는 Reward가 달라집니다.
 
@@ -321,15 +348,33 @@ $$
 
 장애물 앞에서는 회피와 직진 중 하나를 선택합니다. 회피하면 +10을 받고, 직진하면 장애물과 충돌하여 −20을 받습니다. 두 경우 모두 Episode가 종료됩니다.
 
-```mermaid
-flowchart LR
-    A["현재 상태 s₀"] -->|"전진 a₀ / +2"| B["장애물 앞 s₁"]
-    B -->|"회피 / +10"| C["회피 성공 후 종료"]
-    B -->|"직진 / −20"| D["충돌 후 종료"]
-    style B fill:#ffe599,stroke:#bf9000,color:#000
-    style C fill:#d9ead3,stroke:#38761d,color:#000
-    style D fill:#f4cccc,stroke:#a61c00,color:#000
-```
+<div class="rl-flowchart" style="margin:1.2em auto;max-width:100%;">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="현재 상태 s₀ → 전진 a₀ / +2 → 장애물 앞 s₁. 장애물 앞 s₁ → 회피 / +10 → 회피 성공 후 종료. 장애물 앞 s₁ → 직진 / −20 → 충돌 후 종료." width="712" height="186" viewBox="0 0 712 186" style="display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border-radius:10px">
+<title>장애물 앞에서의 행동과 보상</title>
+<desc>현재 상태 s₀ → 전진 a₀ / +2 → 장애물 앞 s₁. 장애물 앞 s₁ → 회피 / +10 → 회피 성공 후 종료. 장애물 앞 s₁ → 직진 / −20 → 충돌 후 종료.</desc>
+<rect width="712" height="186" fill="#fff" rx="10"/>
+<path d="M138 96 H267" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M263 92.8 L267 96 L263 99.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 89.5 H411 Q419 89.5 419 81.5 V55 Q419 47 427 47 H532" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M528 43.8 L532 47 L528 50.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 102.5 H411 Q419 102.5 419 110.5 V137 Q419 145 427 145 H532" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M528 141.8 L532 145 L528 148.2" fill="none" stroke="#8d9296" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="157" y="82.5" width="91" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="202.5" y="100.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">전진 a₀ / +2</text>
+<rect x="437" y="33.5" width="83" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="478.5" y="51.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">회피 / +10</text>
+<rect x="437" y="131.5" width="83" height="27" rx="13.5" fill="#f5f8fc" stroke="#d6dee3" stroke-width="1"/>
+<text x="478.5" y="149.19" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:12.5px;font-weight:400;letter-spacing:0">직진 / −20</text>
+<rect x="16" y="69" width="122" height="54" rx="16" fill="#e6f2fc" stroke="#d6dde3" stroke-width="1"/>
+<text x="77" y="100.69" text-anchor="middle" fill="#1b4c82" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">현재 상태 s₀</text>
+<rect x="273" y="69" width="125" height="54" rx="16" fill="#fff1cd" stroke="#c8a45e" stroke-width="1"/>
+<text x="335.5" y="100.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">장애물 앞 s₁</text>
+<rect x="538" y="20" width="158" height="54" rx="16" fill="#dfead8" stroke="#618349" stroke-width="1"/>
+<text x="617" y="51.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">회피 성공 후 종료</text>
+<rect x="538" y="118" width="158" height="54" rx="16" fill="#f8dfdd" stroke="#c17a74" stroke-width="1"/>
+<text x="617" y="149.69" text-anchor="middle" fill="#101820" style="font-family:'Lato', 'Noto Sans CJK KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;font-size:14px;font-weight:400;letter-spacing:0">충돌 후 종료</text>
+</svg>
+</div>
 
 학습 전에는 로봇이 장애물을 회피할 확률이 20%에 불과했습니다.
 
