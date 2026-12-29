@@ -12,8 +12,9 @@
         const url = new URL('/counter/' + encodeURIComponent(path) + '.json', tracker.dataset.goatcounter);
         try {
             const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
-            if (!response.ok) return;
             const { count } = await response.json();
+            /* GoatCounter returns 404 with a zero count for a new page. */
+            if (!response.ok && !(response.status === 404 && count === '0')) return;
             const digits = String(count).replace(/[ ,.\u00a0\u202f]/g, '');
             if (!/^\d+$/.test(digits)) return;
 
