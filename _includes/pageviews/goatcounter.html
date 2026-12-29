@@ -1,0 +1,26 @@
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const views = document.getElementById('pageviews');
+        if (!views) return;
+
+        const label = views.parentElement;
+        label.hidden = true;
+        const tracker = document.querySelector('script[data-goatcounter]');
+        if (!tracker) return;
+
+        const path = location.pathname.replace(/\/$/, '');
+        const url = new URL('/counter/' + encodeURIComponent(path) + '.json', tracker.dataset.goatcounter);
+        try {
+            const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
+            if (!response.ok) return;
+            const { count } = await response.json();
+            const digits = String(count).replace(/[ ,.\u00a0\u202f]/g, '');
+            if (!/^\d+$/.test(digits)) return;
+
+            views.textContent = new Intl.NumberFormat('ko-KR').format(Number(digits));
+            label.hidden = false;
+        } catch {
+            /* Keep the counter hidden when statistics are unavailable. */
+        }
+    });
+</script>
